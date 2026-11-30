@@ -1,119 +1,121 @@
-[2026-11-21T18:14:36.081Z][INFO] Command-line: /home/iamu/Unity/Hub/Editor/6000.6.8f1/Editor/Data/Resources/PackageManager/Server/UnityPackageManager server -s 54431 --ipc-path /tmp/Unity-Upm-54431.sock -l 2 --log-file /home/iamu/GitHub/OpenRelativity/Logs/upm.log
-[2026-11-21T18:14:36.113Z][INFO] IPC server started (IPC path=/tmp/Unity-Upm-54431.sock).
-[2026-11-21T18:14:36.113Z][INFO] Hint: To connect to this UPM instance, launch Unity with the command-line parameter -upmIpcPath Upm-54431.
-[2026-11-21T18:14:36.994Z][INFO] project:add-dependency <-- Request received
+[2026-11-30T05:32:37.003Z][INFO] Command-line: /home/iamu/Unity/Hub/Editor/6000.6.8f1/Editor/Data/Resources/PackageManager/Server/UnityPackageManager server -s 76917 --ipc-path /tmp/Unity-Upm-76917.sock -l 2 --log-file /home/iamu/GitHub/OpenRelativity/Logs/upm.log
+[2026-11-30T05:32:37.025Z][INFO] IPC server started (IPC path=/tmp/Unity-Upm-76917.sock).
+[2026-11-30T05:32:37.025Z][INFO] Hint: To connect to this UPM instance, launch Unity with the command-line parameter -upmIpcPath Upm-76917.
+[2026-11-30T05:32:37.756Z][INFO] project:add-dependency <-- Request received
 params: {
   "packageId": "com.unity.toolchain.linux-x86_64-linux"
 }
-[2026-11-21T18:14:37.006Z][INFO] project:add-dependency <-- Request received
+[2026-11-30T05:32:37.769Z][INFO] project:add-dependency <-- Request received
 params: {
   "packageId": "com.unity.sdk.linux-x86_64"
 }
-[2026-11-21T18:14:37.171Z][INFO] Downloading package [com.unity.package-manager.metadata-6000.6@0.0.106] from registry 'https://packages.unity.com'
-[2026-11-21T18:14:37.178Z][INFO] project:list-packages <-- Request received
+[2026-11-30T05:32:37.920Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-11-21T18:14:37.189Z][INFO] project:list-packages <-- Request received
+[2026-11-30T05:32:37.931Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-11-21T18:14:37.285Z][INFO] project:list-packages --> 200 (107 ms)
-[2026-11-21T18:14:37.459Z][INFO] Finished downloading package [com.unity.package-manager.metadata-6000.6@0.0.106] from registry 'https://packages.unity.com' (size: 11.5 kB, time: 288ms)
-[2026-11-21T18:14:38.343Z][INFO] project:add-dependency --> 200 (1349 ms)
-[2026-11-21T18:14:38.383Z][INFO] project:add-dependency --> 200 (1377 ms)
-[2026-11-21T18:14:38.440Z][INFO] project:list-packages --> 200 (1251 ms)
-[2026-11-21T18:14:38.782Z][INFO] project:list-packages <-- Request received
+[2026-11-30T05:32:38.004Z][INFO] project:list-packages --> 200 (84 ms)
+[2026-11-30T05:32:38.914Z][INFO] project:add-dependency --> 200 (1158 ms)
+[2026-11-30T05:32:38.957Z][INFO] project:add-dependency --> 200 (1188 ms)
+[2026-11-30T05:32:39.007Z][INFO] project:list-packages --> 200 (1076 ms)
+[2026-11-30T05:32:39.324Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-11-21T18:14:38.792Z][INFO] config:project:get-registries <-- Request received
+[2026-11-30T05:32:39.335Z][INFO] config:project:get-registries <-- Request received
 params: {}
-[2026-11-21T18:14:38.796Z][INFO] config:project:get-registries --> 200 (4 ms)
-[2026-11-21T18:14:38.828Z][INFO] project:list-packages --> 200 (46 ms)
-[2026-11-21T18:14:41.176Z][INFO] project:add-dependency <-- Request received
+[2026-11-30T05:32:39.337Z][INFO] config:project:get-registries --> 200 (2 ms)
+[2026-11-30T05:32:39.376Z][INFO] project:list-packages --> 200 (52 ms)
+[2026-11-30T05:32:40.659Z][INFO] project:add-dependency <-- Request received
 params: {
   "packageId": "com.unity.toolchain.linux-x86_64-linux"
 }
-[2026-11-21T18:14:41.187Z][INFO] project:add-dependency <-- Request received
+[2026-11-30T05:32:40.669Z][INFO] project:add-dependency <-- Request received
 params: {
   "packageId": "com.unity.sdk.linux-x86_64"
 }
-[2026-11-21T18:14:41.221Z][INFO] project:add-dependency --> 200 (45 ms)
-[2026-11-21T18:14:41.260Z][INFO] project:add-dependency --> 200 (73 ms)
-[2026-11-21T18:14:41.278Z][INFO] project:list-packages <-- Request received
+[2026-11-30T05:32:40.704Z][INFO] project:add-dependency --> 200 (45 ms)
+[2026-11-30T05:32:40.741Z][INFO] project:add-dependency --> 200 (72 ms)
+[2026-11-30T05:32:40.751Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-11-21T18:14:41.304Z][INFO] project:list-packages <-- Request received
+[2026-11-30T05:32:40.771Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-11-21T18:14:41.342Z][INFO] project:list-packages --> 200 (65 ms)
-[2026-11-21T18:14:41.374Z][INFO] project:list-packages --> 200 (70 ms)
-[2026-11-21T18:14:41.399Z][INFO] config:project:get-registries <-- Request received
+[2026-11-30T05:32:40.808Z][INFO] project:list-packages --> 200 (57 ms)
+[2026-11-30T05:32:40.833Z][INFO] project:list-packages --> 200 (62 ms)
+[2026-11-30T05:32:40.864Z][INFO] config:project:get-registries <-- Request received
 params: {}
-[2026-11-21T18:14:41.403Z][INFO] config:project:get-registries --> 200 (4 ms)
-[2026-11-21T18:14:41.450Z][INFO] packages:get-all-packageinfo <-- Request received
+[2026-11-30T05:32:40.869Z][INFO] config:project:get-registries --> 200 (5 ms)
+[2026-11-30T05:32:40.905Z][INFO] packages:get-all-packageinfo <-- Request received
 params: {}
-[2026-11-21T18:14:41.471Z][INFO] project:list-packages <-- Request received
+[2026-11-30T05:32:40.934Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-11-21T18:14:41.722Z][INFO] packages:get-all-packageinfo --> 200 (272 ms)
-[2026-11-21T18:14:41.754Z][INFO] project:list-packages --> 200 (283 ms)
-[2026-11-21T18:14:43.166Z][INFO] project:list-packages <-- Request received
+[2026-11-30T05:32:41.184Z][INFO] packages:get-all-packageinfo --> 200 (279 ms)
+[2026-11-30T05:32:41.223Z][INFO] project:list-packages --> 200 (290 ms)
+[2026-11-30T05:32:42.474Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-11-21T18:14:43.208Z][INFO] project:list-packages --> 200 (42 ms)
-[2026-11-21T18:14:45.746Z][INFO] project:list-packages <-- Request received
+[2026-11-30T05:32:42.523Z][INFO] project:list-packages --> 200 (49 ms)
+[2026-11-30T05:32:44.326Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-11-21T18:14:45.787Z][INFO] project:list-packages --> 200 (41 ms)
-[2026-11-21T18:15:18.030Z][INFO] project:add-dependency <-- Request received
+[2026-11-30T05:32:44.375Z][INFO] project:list-packages --> 200 (49 ms)
+[2026-11-30T05:34:09.442Z][INFO] project:add-dependency <-- Request received
 params: {
   "packageId": "com.unity.toolchain.linux-x86_64-linux"
 }
-[2026-11-21T18:15:18.040Z][INFO] project:add-dependency <-- Request received
+[2026-11-30T05:34:09.453Z][INFO] project:add-dependency <-- Request received
 params: {
   "packageId": "com.unity.sdk.linux-x86_64"
 }
-[2026-11-21T18:15:18.224Z][INFO] project:list-packages <-- Request received
+[2026-11-30T05:34:09.556Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-11-21T18:15:18.259Z][INFO] project:list-packages --> 200 (34 ms)
-[2026-11-21T18:15:18.366Z][INFO] config:project:get-registries <-- Request received
+[2026-11-30T05:34:09.593Z][INFO] project:list-packages --> 200 (37 ms)
+[2026-11-30T05:34:09.701Z][INFO] config:project:get-registries <-- Request received
 params: {}
-[2026-11-21T18:15:18.369Z][INFO] config:project:get-registries --> 200 (3 ms)
-[2026-11-21T18:15:18.803Z][INFO] packages:get-all-packageinfo <-- Request received
-params: {}
-[2026-11-21T18:15:18.817Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-11-21T18:15:19.073Z][INFO] packages:get-all-packageinfo --> 200 (270 ms)
-[2026-11-21T18:15:19.106Z][INFO] project:list-packages --> 200 (289 ms)
-[2026-11-21T18:15:19.273Z][INFO] project:add-dependency --> 200 (1243 ms)
-[2026-11-21T18:15:19.308Z][INFO] project:add-dependency --> 200 (1268 ms)
-[2026-11-21T18:17:50.051Z][INFO] project:add-dependency <-- Request received
+[2026-11-30T05:34:09.705Z][INFO] config:project:get-registries --> 200 (4 ms)
+[2026-11-30T05:34:10.555Z][INFO] project:add-dependency --> 200 (1113 ms)
+[2026-11-30T05:34:10.592Z][INFO] project:add-dependency --> 200 (1139 ms)
+[2026-11-30T05:35:29.433Z][INFO] project:add-dependency <-- Request received
 params: {
   "packageId": "com.unity.toolchain.linux-x86_64-linux"
 }
-[2026-11-21T18:17:50.061Z][INFO] project:add-dependency <-- Request received
+[2026-11-30T05:35:29.443Z][INFO] project:add-dependency <-- Request received
 params: {
   "packageId": "com.unity.sdk.linux-x86_64"
 }
-[2026-11-21T18:17:50.235Z][INFO] project:list-packages <-- Request received
+[2026-11-30T05:35:29.536Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-11-21T18:17:50.291Z][INFO] project:list-packages --> 200 (56 ms)
-[2026-11-21T18:17:50.397Z][INFO] config:project:get-registries <-- Request received
+[2026-11-30T05:35:29.579Z][INFO] project:list-packages --> 200 (43 ms)
+[2026-11-30T05:35:29.689Z][INFO] config:project:get-registries <-- Request received
 params: {}
-[2026-11-21T18:17:50.399Z][INFO] config:project:get-registries --> 200 (2 ms)
-[2026-11-21T18:17:50.812Z][INFO] packages:get-all-packageinfo <-- Request received
-params: {}
-[2026-11-21T18:17:50.823Z][INFO] project:list-packages <-- Request received
-params: {}
-[2026-11-21T18:17:51.095Z][INFO] packages:get-all-packageinfo --> 200 (283 ms)
-[2026-11-21T18:17:51.129Z][INFO] project:list-packages --> 200 (306 ms)
-[2026-11-21T18:17:51.280Z][INFO] project:add-dependency --> 200 (1229 ms)
-[2026-11-21T18:17:51.319Z][INFO] project:add-dependency --> 200 (1258 ms)
-[2026-11-21T18:20:44.074Z][INFO] project:add-dependency <-- Request received
+[2026-11-30T05:35:29.694Z][INFO] config:project:get-registries --> 200 (5 ms)
+[2026-11-30T05:35:30.518Z][INFO] project:add-dependency --> 200 (1086 ms)
+[2026-11-30T05:35:30.563Z][INFO] project:add-dependency --> 200 (1120 ms)
+[2026-11-30T05:35:38.405Z][INFO] project:add-dependency <-- Request received
 params: {
   "packageId": "com.unity.toolchain.linux-x86_64-linux"
 }
-[2026-11-21T18:20:44.084Z][INFO] project:add-dependency <-- Request received
+[2026-11-30T05:35:38.415Z][INFO] project:add-dependency <-- Request received
 params: {
   "packageId": "com.unity.sdk.linux-x86_64"
 }
-[2026-11-21T18:20:44.175Z][INFO] project:list-packages <-- Request received
+[2026-11-30T05:35:38.447Z][INFO] project:add-dependency --> 200 (42 ms)
+[2026-11-30T05:35:38.480Z][INFO] project:add-dependency --> 200 (65 ms)
+[2026-11-30T05:35:38.516Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-11-21T18:20:44.227Z][INFO] project:list-packages --> 200 (52 ms)
-[2026-11-21T18:20:44.328Z][INFO] config:project:get-registries <-- Request received
+[2026-11-30T05:35:38.551Z][INFO] project:list-packages --> 200 (35 ms)
+[2026-11-30T05:35:38.670Z][INFO] config:project:get-registries <-- Request received
 params: {}
-[2026-11-21T18:20:44.333Z][INFO] config:project:get-registries --> 200 (5 ms)
-[2026-11-21T18:20:45.180Z][INFO] project:add-dependency --> 200 (1107 ms)
-[2026-11-21T18:20:45.227Z][INFO] project:add-dependency --> 200 (1143 ms)
-[2026-11-21T18:21:29.310Z][INFO] Received shutdown request (SIGINT), shutting down Unity Package Manager
+[2026-11-30T05:35:38.675Z][INFO] config:project:get-registries --> 200 (5 ms)
+[2026-11-30T05:35:58.799Z][INFO] project:add-dependency <-- Request received
+params: {
+  "packageId": "com.unity.toolchain.linux-x86_64-linux"
+}
+[2026-11-30T05:35:58.809Z][INFO] project:add-dependency <-- Request received
+params: {
+  "packageId": "com.unity.sdk.linux-x86_64"
+}
+[2026-11-30T05:35:58.839Z][INFO] project:add-dependency --> 200 (41 ms)
+[2026-11-30T05:35:58.871Z][INFO] project:add-dependency --> 200 (62 ms)
+[2026-11-30T05:35:58.910Z][INFO] project:list-packages <-- Request received
+params: {}
+[2026-11-30T05:35:58.941Z][INFO] project:list-packages --> 200 (31 ms)
+[2026-11-30T05:35:59.062Z][INFO] config:project:get-registries <-- Request received
+params: {}
+[2026-11-30T05:35:59.067Z][INFO] config:project:get-registries --> 200 (5 ms)
+[2026-11-30T05:36:14.727Z][INFO] Received shutdown request (SIGINT), shutting down Unity Package Manager
