@@ -1,0 +1,19 @@
+{
+    "name": "net.qrack.metrix.editor",
+    "rootNamespace": "Metrix.EditorTools",
+    "references": [
+        "net.qrack.metrix",
+        "net.qrack.metrix.core"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

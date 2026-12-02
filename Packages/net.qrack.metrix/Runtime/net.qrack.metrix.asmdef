@@ -1,0 +1,17 @@
+{
+    "name": "net.qrack.metrix",
+    "rootNamespace": "Metrix",
+    "references": [
+        "net.qrack.metrix.core",
+        "net.qrack.openrelativity"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
