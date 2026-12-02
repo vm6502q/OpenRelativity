@@ -20,6 +20,15 @@
 // enters only through gravity (Physics.gravity, or the GameState conformal
 // map with GameState.SpeedOfLight), as a potential, so the fluid falls at
 // the world's true acceleration whatever its heuristic constants are.
+//
+// Tunneling. The walk is a Dirac-type wave equation, so a finite barrier
+// leaks. With tunnelingSurgery on (default), reflectingBoxes are cut out of
+// the walk with a full-reflection coin: nothing tunnels. Off, each box is a
+// finite potential step of barrierPotential (per unit mass, like g*h) that
+// the fluid can tunnel through; above about 2 * fluidLightSpeed^2 the barrier
+// is in the Klein regime, where transmission rises again, with resonances
+// of near-total transmission at some heights. Grid-edge walls
+// (Boundary.ReflectingWalls) always reflect: they are the domain's edge.
 
 using System;
 using System.Collections.Generic;
@@ -56,8 +65,16 @@ public class MetrixFluid : MonoBehaviour {
   [Tooltip("Nearest-neighbor distance, world units")]
   public float latticeSpacing = 0.05f;
   public Boundary boundary = Boundary.ReflectingWalls;
-  [Tooltip("Static, fluid-only reflecting boxes (local space), e.g. a basin. Not game colliders.")]
+  [Tooltip("Static, fluid-only obstacle boxes (local space), e.g. a basin. Not game colliders. " +
+           "Full reflection with tunnelingSurgery on; finite barriers of barrierPotential with it off.")]
   public List<Bounds> reflectingBoxes = new List<Bounds>();
+  [Tooltip("On: reflectingBoxes fully reflect (no quantum tunneling). Off: they are finite barriers the " +
+           "fluid can tunnel through. Grid-edge walls always reflect.")]
+  public bool tunnelingSurgery = true;
+  [Tooltip("With tunnelingSurgery off: barrier height inside reflectingBoxes, as a potential per unit mass " +
+           "(world units^2/s^2; g*h for a step of height h). Fluid with less kinetic energy per unit mass " +
+           "than this is classically reflected but partly tunnels.")]
+  public float barrierPotential = 20;
 
   [Header("Fluid heuristics (not the game's physical constants)")]
   [Tooltip("Fluid's maximum speed, world units per second; sets the time step")]
@@ -163,6 +180,19 @@ public class MetrixFluid : MonoBehaviour {
       w.Add("Viscosity filter too fast: 1/alpha = " + (1 / viscosityFilterAlpha).ToString("F0") +
             " steps should exceed about two Compton periods (" + (2 * ComptonPeriodSteps).ToString("F0") + " steps).");
     }
+    if (errors.Count == 0 && !tunnelingSurgery && reflectingBoxes.Count > 0) {
+      // Barrier phase per step: m_eff * barrierPotential / fluidLightSpeed^2 (lattice units).
+      double phase = EffectiveMass * barrierPotential / (fluidLightSpeed * fluidLightSpeed);
+      if (Math.Abs(phase) >= Math.PI) {
+        errors.Add("barrierPotential " + barrierPotential.ToString("G3") + " is a phase of " + phase.ToString("F2") +
+                   " per step, at or past pi, where the lattice aliases it to a lower barrier. Lower it below " +
+                   (Math.PI * fluidLightSpeed * fluidLightSpeed / EffectiveMass).ToString("G3") + ".");
+      } else if (Math.Abs(barrierPotential) > 2 * fluidLightSpeed * fluidLightSpeed) {
+        w.Add("barrierPotential exceeds 2 x fluidLightSpeed^2: Klein regime, where transmission through the " +
+              "barrier rises again, with near-total resonances at some heights. Use a lower barrier for " +
+              "ordinary tunneling.");
+      }
+    }
     if (errors.Count == 0) {
       for (int i = 0; i < blobs.Count; ++i) {
         float vs = SpreadingSpeed(blobs[i]);
@@ -213,10 +243,15 @@ public class MetrixFluid : MonoBehaviour {
         }
       }
       Vector3 local = map.LocalOf(x, y, z);
+      float barrier = 0;
       if (!reflect) {
         foreach (var box in owner.reflectingBoxes) {
           if (box.Contains(local)) {
-            reflect = true;
+            if (owner.tunnelingSurgery) {
+              reflect = true;          // surgery: full reflection, no tunneling
+            } else {
+              barrier = owner.barrierPotential;  // finite barrier: the fluid can tunnel
+            }
             break;
           }
         }
@@ -233,7 +268,7 @@ public class MetrixFluid : MonoBehaviour {
         float n = Mathf.Sqrt(Mathf.Max(0, cmap.GetMetric(world)[3, 3]));
         phi = cGameSqr * (n - lapseCenter);
       }
-      v = potScale * phi;
+      v = potScale * (phi + barrier);
     }
   }
 
@@ -500,7 +535,8 @@ public class MetrixFluid : MonoBehaviour {
     foreach (var bl in blobs) {
       Gizmos.DrawWireSphere(bl.center, 2 * bl.radius);
     }
-    Gizmos.color = new Color(1f, 0.2f, 0.2f, 0.6f);
+    // red: full reflection (surgery); magenta: finite, tunnelable barrier
+    Gizmos.color = tunnelingSurgery ? new Color(1f, 0.2f, 0.2f, 0.6f) : new Color(0.9f, 0.3f, 1f, 0.6f);
     foreach (var box in reflectingBoxes) {
       Gizmos.DrawWireCube(box.center, box.size);
     }

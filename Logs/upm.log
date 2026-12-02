@@ -97,3 +97,25 @@ params: {}
 [2026-12-02T20:07:27.967Z][INFO] config:project:get-registries --> 200 (4 ms)
 [2026-12-02T20:07:28.914Z][INFO] project:add-dependency --> 200 (1199 ms)
 [2026-12-02T20:07:28.952Z][INFO] project:add-dependency --> 200 (1226 ms)
+[2026-12-02T21:10:05.845Z][INFO] project:add-dependency <-- Request received
+params: {
+  "packageId": "com.unity.toolchain.linux-x86_64-linux"
+}
+[2026-12-02T21:10:05.855Z][INFO] project:add-dependency <-- Request received
+params: {
+  "packageId": "com.unity.sdk.linux-x86_64"
+}
+[2026-12-02T21:10:06.049Z][INFO] project:list-packages <-- Request received
+params: {}
+[2026-12-02T21:10:06.085Z][INFO] project:list-packages --> 200 (36 ms)
+[2026-12-02T21:10:06.201Z][INFO] config:project:get-registries <-- Request received
+params: {}
+[2026-12-02T21:10:06.205Z][INFO] config:project:get-registries --> 200 (4 ms)
+[2026-12-02T21:10:06.659Z][INFO] packages:get-all-packageinfo <-- Request received
+params: {}
+[2026-12-02T21:10:06.669Z][INFO] project:list-packages <-- Request received
+params: {}
+[2026-12-02T21:10:06.985Z][INFO] packages:get-all-packageinfo --> 200 (326 ms)
+[2026-12-02T21:10:07.018Z][INFO] project:list-packages --> 200 (349 ms)
+[2026-12-02T21:10:07.241Z][INFO] project:add-dependency --> 200 (1396 ms)
+[2026-12-02T21:10:07.280Z][INFO] project:add-dependency --> 200 (1425 ms)

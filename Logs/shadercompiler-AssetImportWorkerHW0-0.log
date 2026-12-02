@@ -35,3 +35,5 @@ compileSnippet complete
 
 Cmd: initializeCompiler
 
+Cmd: initializeCompiler
+

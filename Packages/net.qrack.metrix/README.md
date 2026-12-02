@@ -9,6 +9,29 @@ the walk sit three site-local knobs: pressure (an equation of state),
 viscosity (filtered bulk viscosity) and tunneling surgery (reflecting
 regions). Every step keeps the norm exact.
 
+## Tunneling
+
+Because the walk is a Dirac-type wave equation, a finite barrier leaks:
+the fluid quantum mechanically tunnels. `tunnelingSurgery` (default on)
+chooses what `reflectingBoxes` do:
+
+- **On:** the boxes are cut out of the walk with a full-reflection coin, so
+  nothing tunnels (as in `no_tunnel.py`).
+- **Off:** each box is a finite potential step of `barrierPotential`, per
+  unit mass in world units²/s² (g·h for a step of height h). Fluid with less
+  kinetic energy per unit mass is classically reflected but partly tunnels.
+  Above about 2·c_f² the barrier is in the Klein regime: transmission rises
+  again, with near-total resonances at some heights. The Inspector warns
+  there. A
+  barrier phase of π per step or more is rejected, since the lattice
+  aliases it.
+
+The gizmo draws surgery boxes red and finite barriers magenta. Grid-edge
+walls (`Boundary.ReflectingWalls`) always reflect, because they are the
+edge of the domain. In `metrix.py` the same switch is
+`SparseWalk(..., reflect=mask, tunneling_surgery=False)`, with the barrier
+given in `V`.
+
 The fluid is **baked in the Editor** and **played back in world time**. It
 does not interact with the player, colliders or other physics objects, by
 design.
@@ -27,7 +50,7 @@ design.
 1. In an OpenRelativity scene (with a `GameState`), add an empty GameObject
    with **MetrixFluid** and **MetrixFluidPlayback**.
 2. Place blobs (local space). The gizmo shows the grid box, blobs and
-   reflecting boxes.
+   reflecting boxes (red: full reflection; magenta: tunnelable barrier).
 3. Check the Inspector's derived values and warnings, then press **Bake**.
    The `.bytes` file goes to `bakePath` and is assigned to both components.
 4. Press Play. The playback creates a slice display out of relativistic chunks.
@@ -140,5 +163,5 @@ plain mono/.NET.
   local space). The display samples the nearest lattice site.
 - **Phase limits.** Gravity and knob phases must stay well below π per step;
   big potentials need smaller steps (larger c_f or finer spacing).
-- **No interaction with game objects.** Fluid-only reflecting boxes are the
-  only obstacles.
+- **No interaction with game objects.** Fluid-only reflecting boxes (or
+  barriers) are the only obstacles.
