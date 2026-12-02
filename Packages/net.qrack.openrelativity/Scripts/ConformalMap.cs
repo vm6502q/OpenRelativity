@@ -15,9 +15,14 @@ public abstract class ConformalMap : RelativisticBehavior {
   abstract public Comovement ComoveOptical(float properTDiff, Vector3 piw,
                                            Quaternion riw);
 
-  // Given an input Unity world coordinate 3-position, tell me what
-  // (gravitational) local acceleration won't change position, at 0 relative
-  // velocity.
+  // Given an input Unity world coordinate 3-position, tell me the
+  // (gravitational) coordinate acceleration of free fall there, from rest.
+  // Sign convention: like Physics.gravity, it points toward the source (down).
+  // An object RESTING at piw feels the opposite, -GetRindlerAcceleration(piw),
+  // as its proper acceleration (the normal force up from the ground), which
+  // vanishes smoothly in the free-fall limit, per the equivalence principle.
+  // (PlayerController, RelativisticObject and StaticVoxelSystem all use this
+  // convention.)
   abstract public Vector3 GetRindlerAcceleration(Vector3 piw);
 
   // Given an input Unity world coordinate 3-position, tell me the velocity of
@@ -27,7 +32,12 @@ public abstract class ConformalMap : RelativisticBehavior {
   // (Optional to override...) Given an input Unity world coordinate 3-position,
   // tell me the metric, as seen by THE PLAYER.
   virtual public Matrix4x4 GetMetric(Vector3 piw) {
-    return SRelativityUtil.GetRindlerMetric(piw, GetRindlerAcceleration(piw),
+    // GetRindlerMetric() expects a PROPER acceleration (like the shader's
+    // _pap), so pass the resting proper acceleration, the negative of the
+    // free-fall acceleration. (Passing the free-fall vector itself made clocks
+    // run faster BELOW rather than above.) This linear Rindler form is exact
+    // for uniform fields; maps with non-uniform fields should override.
+    return SRelativityUtil.GetRindlerMetric(piw, -GetRindlerAcceleration(piw),
                                             Vector3.zero);
   }
 

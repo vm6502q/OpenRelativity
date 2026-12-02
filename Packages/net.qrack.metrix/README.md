@@ -57,11 +57,12 @@ The fluid's `fluidLightSpeed` (c_f), `fluidHbar` and `fluidMass` are
 True game-world physics enters **only through gravity**, as a potential:
 
 - **`UnityPhysicsGravity`**: Φ = −g·(x − x₀) from `Physics.gravity`.
-- **`ConformalMapMetric`**: Φ = −c_game² (N − N₀), with N = √g₃₃ from
-  `GameState.conformalMap.GetMetric` and c_game = `GameState.SpeedOfLight`.
-  OpenRelativity's `GetMetric` time component grows toward *lower* potential
-  for both `RindlerGravity` and `Schwarzschild`, hence the minus sign.
-  `rawConformalMapSign` flips it if that convention changes.
+- **`ConformalMapMetric`**: Φ = c_game² (N − N₀), with the lapse N = √g₃₃
+  from `GameState.conformalMap.GetMetric` and c_game =
+  `GameState.SpeedOfLight`. For `RindlerGravity` this equals the
+  `Physics.gravity` potential. For `Schwarzschild` (and `Kerr`,
+  `ReissnerNordstroem`, through their effective radius) it is the weak-field
+  potential −r_s c²/(2r).
 
 Both apply V = m_eff Φ / c_f² per step, so the fluid falls at the world's true
 acceleration whatever its heuristic constants are, including relativistic

@@ -214,8 +214,10 @@ public class GameState : MonoBehaviour {
     playerRotation = Vector3.zero;
     deltaRotation = Vector3.zero;
 
+    // Proper acceleration of a player resting on the ground: the normal force,
+    // the negative of the free-fall acceleration (as PlayerController does).
     PlayerAccelerationVector =
-        conformalMap.GetRindlerAcceleration(playerTransform.position);
+        -conformalMap.GetRindlerAcceleration(playerTransform.position);
     PlayerLorentzMatrix =
         SRelativityUtil.GetLorentzTransformMatrix(Vector3.zero);
 

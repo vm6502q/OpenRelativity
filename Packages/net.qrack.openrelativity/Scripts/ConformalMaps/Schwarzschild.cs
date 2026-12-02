@@ -125,11 +125,43 @@ public class Schwarzschild : ConformalMap {
 
   override public Vector3 GetRindlerAcceleration(Vector3 piw) {
     if (isExterior) {
-      return schwarzschildRadius * SRelativityUtil.cSqrd /
+      // Free-fall acceleration points INWARD (toward the hole), like
+      // Physics.gravity, per ConformalMap's convention; consumers negate it to
+      // get the resting (normal-force) proper acceleration. (It previously
+      // pointed outward, the opposite convention to RindlerGravity, Kerr's
+      // centrifugal frame-dragging term, and every consumer.)
+      return -schwarzschildRadius * SRelativityUtil.cSqrd /
              (2 * piw.sqrMagnitude) * piw.normalized;
     }
 
     return Vector3.zero;
+  }
+
+  // The linear Rindler metric (ConformalMap.GetMetric) is exact only for a
+  // uniform field: evaluated at absolute positions in a 1/r field, a(r) . r
+  // has the wrong shape (it grows toward the hole). This uses the same
+  // construction, time component (1 + Phi/c^2)^2, with the true Newtonian
+  // potential Phi = -r_s c^2 / (2 r): the weak-field lapse. (The exact
+  // 1 - r_s/r vanishes at the horizon, which would make the shader's inverse
+  // of this matrix singular.) SetEffectiveRadius() lets Kerr and
+  // Reissner-Nordstroem supply their effective radius.
+  public override Matrix4x4 GetMetric(Vector3 piw) {
+    float r = piw.magnitude;
+    if (!isExterior || (r <= SRelativityUtil.FLT_EPSILON)) {
+      return base.GetMetric(piw);
+    }
+
+    SetEffectiveRadius(piw);
+    float linFac = 1 - schwarzschildRadius / (2 * r);
+    ResetSchwarschildRadius();
+
+    // Points deeper than r_s / 2 (only reachable by objects, while the player is
+    // outside) keep a small positive lapse, so the matrix stays invertible.
+    linFac = Mathf.Max(linFac, Mathf.Sqrt(SRelativityUtil.FLT_EPSILON));
+
+    return new Matrix4x4(new Vector4(-1, 0, 0, 0), new Vector4(0, -1, 0, 0),
+                         new Vector4(0, 0, -1, 0),
+                         new Vector4(0, 0, 0, linFac * linFac));
   }
 
   public override Vector3 GetFreeFallVelocity(Vector3 piw) {

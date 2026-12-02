@@ -8,18 +8,18 @@ Kernel version:          7.0.0-44-generic
 Architecture:            x86_64
 Window Protocol:         Wayland (XWayland)
 Available memory:        62697 MB
-Date:                    2026-11-30T05:32:41Z
+Date:                    2026-12-02T19:59:17Z
 [Licensing::Module] Trying to connect to existing licensing client channel...
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-iamu" at "2026-11-30T05:32:41.091Z"
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-iamu" at "2026-12-02T19:59:17.45646Z"
 [SignatureVerifier] Application signature verification not supported on this platform.
 [Licensing::Client] Handshaking with LicensingClient:
   Version:                 1.19.0+4cc3dda
-  Session Id:              d16a7957d0014b8e95b5d173292292ed
-  Correlation Id:          52d101ea45266c40ddf188cf69dc1e63
-  External correlation Id: 1455192946298535487
+  Session Id:              17e9b6eb51ef4ae99f69a20bf165ac81
+  Correlation Id:          30a4e9caa95d748b08e0d92edd60fc33
+  External correlation Id: 1222409815692329920
   Machine Id:              MauV1ys7dY8Z/1rIzv0Oz3OVQz4=
 [Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-iamu" (connect: 0.00s, validation: 0.00s, handshake: 0.00s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-iamu-notifications" at "2026-11-30T05:32:41.091823Z"
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-iamu-notifications" at "2026-12-02T19:59:17.45745Z"
 [Licensing::Module] Licensing Background thread has ended after 0.00s
 Selected window backend: (null) 
 Initialising UDS system complete:
@@ -46,9 +46,9 @@ AssetImportWorkerHW0
 -logFile
 Logs/AssetImportWorkerHW0.log
 -srvPort
-37961
+33659
 -parentPid
-76917
+297377
 -analyticsCloudUserId
 anonymous
 -analyticsLocalProjectId
@@ -108,12 +108,12 @@ Successfully changed project path to: /home/iamu/GitHub/OpenRelativity
     "memorysetup-job-temp-allocator-block-size=2097152"
     "memorysetup-job-temp-allocator-block-size-background=1048576"
     "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
-Player connection [131748323314688]  Target information:
+Player connection [136630471179264]  Target information:
 
-Player connection [131748323314688]  * "[IP] 192.168.1.194 [Port] 0 [Flags] 2 [Guid] 3589097752 [EditorId] 3589097752 [Version] 1048832 [Id] LinuxEditor(16,192.168.1.194) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" 
+Player connection [136630471179264]  * "[IP] 192.168.1.194 [Port] 0 [Flags] 2 [Guid] 2686747463 [EditorId] 2686747463 [Version] 1048832 [Id] LinuxEditor(16,192.168.1.194) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" 
 
-Player connection [131748323314688] Host joined multi-casting on [225.0.0.222:54997]...
-Player connection [131748323314688] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Player connection [136630471179264] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [136630471179264] Host joined alternative multi-casting on [225.0.0.222:34997]...
 JobSystem: Creating JobQueue using job-worker-count value 15
 Input System module state changed to: Initialized.
 [Physics::Module] Initialized fallback backend.
@@ -169,9 +169,9 @@ GfxDevice: creating device client; kGfxThreadingModeThreaded
 [vulkan] Loaded instance function vkGetPhysicalDeviceProperties
 [vulkan] Loaded instance function vkEnumeratePhysicalDevices
 [Vulkan init] SelectPhysicalDevice requestedDeviceIndex=-1 xrDevice=(nil)
-[Vulkan init] Physical Device 0x5c862a082d80 [0]: "Intel(R) Graphics (RPL-S)" deviceType=1 vendorID=8086 deviceID=a788
-[Vulkan init] Physical Device 0x5c862a07a120 [1]: "NVIDIA GeForce RTX 4090 Laptop GPU" deviceType=2 vendorID=10de deviceID=2757
-[Vulkan init] Physical Device 0x5c862a077ba0 [2]: "llvmpipe (LLVM 21.1.8, 256 bits)" deviceType=4 vendorID=10005 deviceID=0
+[Vulkan init] Physical Device 0x56658f7f6630 [0]: "Intel(R) Graphics (RPL-S)" deviceType=1 vendorID=8086 deviceID=a788
+[Vulkan init] Physical Device 0x56658f7d97e0 [1]: "NVIDIA GeForce RTX 4090 Laptop GPU" deviceType=2 vendorID=10de deviceID=2757
+[Vulkan init] Physical Device 0x56658f7f67e0 [2]: "llvmpipe (LLVM 21.1.8, 256 bits)" deviceType=4 vendorID=10005 deviceID=0
 Vulkan detection: 2
 [Vulkan init] extensions: count=27
 [Vulkan init] extensions: name=VK_EXT_acquire_drm_display [enabled=0, external=0]
@@ -263,10 +263,10 @@ Vulkan detection: 2
 [vulkan] Loaded instance function vkCmdEndDebugUtilsLabelEXT
 [vulkan] Loaded instance function vkCmdInsertDebugUtilsLabelEXT
 [Vulkan init] SelectPhysicalDevice requestedDeviceIndex=-1 xrDevice=(nil)
-[Vulkan init] Physical Device 0x5c862a09c670 [0]: "Intel(R) Graphics (RPL-S)" deviceType=1 vendorID=8086 deviceID=a788
-[Vulkan init] Physical Device 0x5c862a09ce60 [1]: "NVIDIA GeForce RTX 4090 Laptop GPU" deviceType=2 vendorID=10de deviceID=2757
-[Vulkan init] Physical Device 0x5c8629eb7d00 [2]: "llvmpipe (LLVM 21.1.8, 256 bits)" deviceType=4 vendorID=10005 deviceID=0
-[Vulkan init] Selected physical device 0x5c862a09ce60
+[Vulkan init] Physical Device 0x56658f8118e0 [0]: "Intel(R) Graphics (RPL-S)" deviceType=1 vendorID=8086 deviceID=a788
+[Vulkan init] Physical Device 0x56658f8110f0 [1]: "NVIDIA GeForce RTX 4090 Laptop GPU" deviceType=2 vendorID=10de deviceID=2757
+[Vulkan init] Physical Device 0x56658f8088f0 [2]: "llvmpipe (LLVM 21.1.8, 256 bits)" deviceType=4 vendorID=10005 deviceID=0
+[Vulkan init] Selected physical device 0x56658f8110f0
 [Vulkan init] Graphics queue count=1
 [Vulkan init] extensions: count=275
 [Vulkan init] extensions: name=VK_AMD_buffer_marker [enabled=0, external=0]
@@ -694,13 +694,13 @@ Vulkan renderer=[NVIDIA GeForce RTX 4090 Laptop GPU] id=[2757]
 Vulkan device type 2
 Vulkan driverversion=[595.396.128 (0x94d8c080)] uint=[-1797734272]
 Vulkan driverLibraryString=[NVIDIA (4), 595.99.02]
-Vulkan PSO: Cache data successfully loaded [size=36,path=/tmp/DefaultCompany/openrelativity/vulkan_pso_cache.bin]
+Vulkan PSO: cache data not found [path=/tmp/DefaultCompany/openrelativity/vulkan_pso_cache.bin]
 Initialize mono
 Mono path[0] = '/home/iamu/Unity/Hub/Editor/6000.6.8f1/Editor/Data/Managed'
 Mono path[1] = '/home/iamu/Unity/Hub/Editor/6000.6.8f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
 Mono path[2] = '/home/iamu/Unity/Hub/Editor/6000.6.8f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-linux'
 Mono config path = '/home/iamu/Unity/Hub/Editor/6000.6.8f1/Editor/Data/MonoBleedingEdge/etc'
-Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56401
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56344
 CodeReloadManager initialized
 Begin MonoManager ReloadAssembly
 Registering precompiled unity dll's ...
@@ -712,7 +712,7 @@ Registering precompiled unity dll's ...
   Expiration: Unlimited
 Register platform support module: /home/iamu/Unity/Hub/Editor/6000.6.8f1/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
 Register platform support module: /home/iamu/Unity/Hub/Editor/6000.6.8f1/Editor/Data/PlaybackEngines/LinuxStandaloneSupport/UnityEditor.LinuxStandalone.Extensions.dll
-Registered in 0.001460 seconds.
+Registered in 0.001349 seconds.
 Native extension for LinuxStandalone target not found
 Package Manager log level set to [2]
 [Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
@@ -730,23 +730,24 @@ Native extension for Android target not found
 [Package Manager] Cannot connect to Unity Package Manager local server
 ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.343 seconds
-Domain Reload Profiling: 645ms
-	BeginReloadAssembly (50ms)
-	RebuildCommonClasses (5ms)
-	RebuildNativeTypeToScriptingClass (10ms)
+- Finished resetting the current domain, in  0.293 seconds
+Domain Reload Profiling: 594ms
+	BeginReloadAssembly (55ms)
+		CreateAndSetChildDomain (7ms)
+	RebuildCommonClasses (3ms)
+	RebuildNativeTypeToScriptingClass (7ms)
 	initialDomainReloadingComplete (40ms)
-	LoadAllAssembliesAndSetupDomain (196ms)
-		LoadAssemblies (50ms)
-		TypeCache.Refresh (133ms)
-			TypeCache.ScanAssembly (123ms)
+	LoadAllAssembliesAndSetupDomain (195ms)
+		LoadAssemblies (49ms)
+		TypeCache.Refresh (132ms)
+			TypeCache.ScanAssembly (122ms)
 		AnalyzeDomain (0ms)
-	FinalizeReload (343ms)
+	FinalizeReload (294ms)
 		SetupLoadedEditorAssemblies (0ms)
-			InitializePlatformSupportModulesInManaged (9ms)
-			BeforeProcessingInitializeOnLoad (87ms)
+			InitializePlatformSupportModulesInManaged (7ms)
+			BeforeProcessingInitializeOnLoad (64ms)
 			ProcessInitializeOnLoadAttributes (57ms)
-			ProcessInitializeOnLoadMethodAttributes (105ms)
+			ProcessInitializeOnLoadMethodAttributes (104ms)
 Initializing Unity extensions:
 [Licensing::Client] Successfully resolved entitlement details
 ========================================================================
@@ -774,59 +775,140 @@ Scripting: successfully reloaded assembly
 [Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
 [Package Manager] Unable to send message (not connected to server process).
 [Package Manager] Cannot connect to Unity Package Manager local server
-- Finished resetting the current domain, in  0.393 seconds
-Domain Reload Profiling: 798ms
-	BeginReloadAssembly (105ms)
+- Finished resetting the current domain, in  0.412 seconds
+Domain Reload Profiling: 809ms
+	BeginReloadAssembly (106ms)
 		DisableScriptedObjects (4ms)
-		CreateAndSetChildDomain (23ms)
+		CreateAndSetChildDomain (28ms)
 	RebuildCommonClasses (5ms)
 	RebuildNativeTypeToScriptingClass (7ms)
 	initialDomainReloadingComplete (24ms)
-	LoadAllAssembliesAndSetupDomain (263ms)
-		LoadAssemblies (134ms)
-		TypeCache.Refresh (56ms)
-			TypeCache.ScanAssembly (48ms)
-		AnalyzeDomain (25ms)
-			BuildScriptInfoCaches (21ms)
-	FinalizeReload (393ms)
+	LoadAllAssembliesAndSetupDomain (255ms)
+		LoadAssemblies (128ms)
+		TypeCache.Refresh (60ms)
+			TypeCache.ScanAssembly (49ms)
+		AnalyzeDomain (24ms)
+			BuildScriptInfoCaches (20ms)
+	FinalizeReload (413ms)
 		SetupLoadedEditorAssemblies (0ms)
-			InitializePlatformSupportModulesInManaged (10ms)
-			BeforeProcessingInitializeOnLoad (64ms)
-			ProcessInitializeOnLoadAttributes (93ms)
-			ProcessInitializeOnLoadMethodAttributes (41ms)
-		AwakeInstancesAfterBackupRestoration (5ms)
+			InitializePlatformSupportModulesInManaged (11ms)
+			BeforeProcessingInitializeOnLoad (78ms)
+			ProcessInitializeOnLoadAttributes (82ms)
+			ProcessInitializeOnLoadMethodAttributes (36ms)
+		AwakeInstancesAfterBackupRestoration (4ms)
 AcceleratorClientConnectionCallback - disconnected - :0
 AutoLocale: current locale expects 'C' but got 'en_US.UTF-8'Launched and connected shader compiler UnityShaderCompiler after 0.01 seconds
 Unloading 26 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 4024 unused Assets / (6.2 MB). Loaded Objects now: 4999.
-Memory consumption went from 206.9 MB to 200.7 MB.
-Total: 8.068891 ms (FindLiveObjects: 0.306444 ms CreateObjectMapping: 0.214230 ms MarkObjects: 5.310112 ms  DeleteObjects: 2.103501 ms)
+Unloading 4034 unused Assets / (4.5 MB). Loaded Objects now: 5009.
+Memory consumption went from 203.3 MB to 198.8 MB.
+Total: 6.789183 ms (FindLiveObjects: 0.292310 ms CreateObjectMapping: 0.197478 ms MarkObjects: 5.062958 ms  DeleteObjects: 1.148315 ms)
 
-========================================================================
-Received Import Request.
-  Time of request: 2026-11-30T05:32:45.328591Z
-  Time since last request: 58444.67560220100131 seconds.
-  importAddress: GUID: 5750de3063fc0bf448c608e461c931f7 - Path: Assets/Samples/OpenRelativity/0.1.0/Example/Scenes/blackhole_interior.unity - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
-Importing 'GUID: 5750de3063fc0bf448c608e461c931f7 - Path: Assets/Samples/OpenRelativity/0.1.0/Example/Scenes/blackhole_interior.unity - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
-Imported 'GUID: 5750de3063fc0bf448c608e461c931f7' -> (Import Result ID: 'd4e55302bdcb7522656181bdd5e78b89') in 0.038 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c883cd482d452e78e47758743d335da3 DependenciesID=b4378a3e34d9b86f2a2abd8411fe6ca7 StaticDependenciesID=8794ee046e96b1569fa4911957c9679b 
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 1
 ========================================================================
 Received Prepare
 AcceleratorClientConnectionCallback - disconnected - :0
 Unloading 26 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 26 unused Assets / (3.0 MB). Loaded Objects now: 5001.
-Memory consumption went from 203.8 MB to 200.8 MB.
-Total: 5.605247 ms (FindLiveObjects: 0.342040 ms CreateObjectMapping: 0.082288 ms MarkObjects: 4.767129 ms  DeleteObjects: 0.296854 ms)
+Unloading 26 unused Assets / (3.0 MB). Loaded Objects now: 5009.
+Memory consumption went from 199.4 MB to 196.5 MB.
+Total: 4.904279 ms (FindLiveObjects: 0.199322 ms CreateObjectMapping: 0.052889 ms MarkObjects: 4.274340 ms  DeleteObjects: 0.281972 ms)
 
 Prepare: number of updated asset objects reloaded= 0
 ========================================================================
 Received Import Request.
-  Time of request: 2026-11-30T05:34:08.205024Z
-  Time since last request: 82.827449139 seconds.
-  importAddress: GUID: 5750de3063fc0bf448c608e461c931f7 - Path: Assets/Samples/OpenRelativity/0.1.0/Example/Scenes/blackhole_interior.unity - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
-Importing 'GUID: 5750de3063fc0bf448c608e461c931f7 - Path: Assets/Samples/OpenRelativity/0.1.0/Example/Scenes/blackhole_interior.unity - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
-Imported 'GUID: 5750de3063fc0bf448c608e461c931f7' -> (Import Result ID: '1b6ab9f4c4b67bcb57ab117e81f03fa1') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c3103fe730318f207dc5ccf99a611e40 DependenciesID=7846567258597d7a6d2b9c6e6219285f StaticDependenciesID=fd1b76843d2942f592c2770932c16902 
+  Time of request: 2026-12-02T19:59:47.300313Z
+  Time since last request: 177005.37439194199396 seconds.
+  importAddress: GUID: 6a57299431d8da657b5adb2aeb362cc3 - Path: Packages/net.qrack.metrix/Editor/net.qrack.metrix.editor.asmdef - Importer: PreviewImporter
+Importing 'GUID: 6a57299431d8da657b5adb2aeb362cc3 - Path: Packages/net.qrack.metrix/Editor/net.qrack.metrix.editor.asmdef - Importer: PreviewImporter' with importer (PreviewImporter)
+Imported 'GUID: 6a57299431d8da657b5adb2aeb362cc3' -> (Import Result ID: '9dd529f6a078192031c040ddd46e52f4') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=2407b3b66e814b7eac367468e5f16191 DependenciesID=64ecc95d17c1094924f594f6b82fae2b StaticDependenciesID=0c555f4bff93fb4984a6a371fcc1b0f8 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-02T19:59:50.600963Z
+  Time since last request: 3.291134115 seconds.
+  importAddress: GUID: 6cabb78d6516a2c47be711f7d6b5a3c4 - Path: Packages/net.qrack.metrix/Editor/MetrixFluidEditor.cs - Importer: PreviewImporter
+Importing 'GUID: 6cabb78d6516a2c47be711f7d6b5a3c4 - Path: Packages/net.qrack.metrix/Editor/MetrixFluidEditor.cs - Importer: PreviewImporter' with importer (PreviewImporter)
+Imported 'GUID: 6cabb78d6516a2c47be711f7d6b5a3c4' -> (Import Result ID: 'ae0c01dbcfb0e275a38f0958a3517184') in 0.000 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=cfa23c1df9a5310901a82c6239282859 DependenciesID=e8a4ef4cc09a8a87329f30049da6b22e StaticDependenciesID=7576abcc9458ba3170dc73f62b1abb7c 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-02T20:00:07.904035Z
+  Time since last request: 17.295401541 seconds.
+  importAddress: GUID: 08ed02a56cdf19e758c4df6e8b591e83 - Path: Packages/net.qrack.metrix/Runtime/Core/net.qrack.metrix.core.asmdef - Importer: PreviewImporter
+Importing 'GUID: 08ed02a56cdf19e758c4df6e8b591e83 - Path: Packages/net.qrack.metrix/Runtime/Core/net.qrack.metrix.core.asmdef - Importer: PreviewImporter' with importer (PreviewImporter)
+Imported 'GUID: 08ed02a56cdf19e758c4df6e8b591e83' -> (Import Result ID: 'b11c339a9642fe0675c34d0ddcde67fd') in 0.000 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c847d4381ec05ae0370cae6a712d532d DependenciesID=fb6691ffb49de3fe232036dd93b5033b StaticDependenciesID=1368519bf87bf5559807c9bef2f2a847 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-02T20:00:09.257992Z
+  Time since last request: 1.346635283 seconds.
+  importAddress: GUID: 5cf3c1c9fb548b6eb92906c95af2fb72 - Path: Packages/net.qrack.metrix/Runtime/Core/Geometry.cs - Importer: PreviewImporter
+Importing 'GUID: 5cf3c1c9fb548b6eb92906c95af2fb72 - Path: Packages/net.qrack.metrix/Runtime/Core/Geometry.cs - Importer: PreviewImporter' with importer (PreviewImporter)
+Imported 'GUID: 5cf3c1c9fb548b6eb92906c95af2fb72' -> (Import Result ID: 'a7e647e016aba1c320d0adafeff9c0bc') in 0.000 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=33031aa68a6f60782039e0c426beb225 DependenciesID=3ca9bdb04606e84d376af90953100cec StaticDependenciesID=2fc48621a1caebf0c6648e624f3eb2ad 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-02T20:00:11.88981Z
+  Time since last request: 2.625037358 seconds.
+  importAddress: GUID: af899646c7627e591abc07992a1c80da - Path: Packages/net.qrack.metrix/Runtime/Core/SparseWalk.cs - Importer: PreviewImporter
+Importing 'GUID: af899646c7627e591abc07992a1c80da - Path: Packages/net.qrack.metrix/Runtime/Core/SparseWalk.cs - Importer: PreviewImporter' with importer (PreviewImporter)
+Imported 'GUID: af899646c7627e591abc07992a1c80da' -> (Import Result ID: 'be3d88220ce073ad12094a41e14f1715') in 0.000 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=1cbbd03360678d8413cbdfa4441091e5 DependenciesID=91db23ddf74fb15d3627dced5879d69e StaticDependenciesID=54e1d8b16dc2b43d54166e4642549a7e 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-02T20:00:13.83391Z
+  Time since last request: 1.937123469 seconds.
+  importAddress: GUID: 1b23e858ab036f926add2c63d8f0c2dd - Path: Packages/net.qrack.metrix/Runtime/Core/TileHash.cs - Importer: PreviewImporter
+Importing 'GUID: 1b23e858ab036f926add2c63d8f0c2dd - Path: Packages/net.qrack.metrix/Runtime/Core/TileHash.cs - Importer: PreviewImporter' with importer (PreviewImporter)
+Imported 'GUID: 1b23e858ab036f926add2c63d8f0c2dd' -> (Import Result ID: '85a06e51f8a96f1bf772150a58566ffa') in 0.000 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=cecc0b03ff092a4bd5b9389b8016ecfb DependenciesID=a8eca3e77b9e97d3fdf64bf2ace5494c StaticDependenciesID=711ca1f08f9caca61402f87e6cfe5b6b 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-02T20:00:32.47649Z
+  Time since last request: 18.635707262 seconds.
+  importAddress: GUID: 7862dcc72a22cbda3bd5f195fc4e9161 - Path: Packages/net.qrack.metrix/Runtime/net.qrack.metrix.asmdef - Importer: PreviewImporter
+Importing 'GUID: 7862dcc72a22cbda3bd5f195fc4e9161 - Path: Packages/net.qrack.metrix/Runtime/net.qrack.metrix.asmdef - Importer: PreviewImporter' with importer (PreviewImporter)
+Imported 'GUID: 7862dcc72a22cbda3bd5f195fc4e9161' -> (Import Result ID: '36d5d67c30d007534fc52e88fd91b5d2') in 0.000 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=dbc7c1b83dab31338c2905a329e7bdee DependenciesID=b01bbf909e2ea3cd7395efe04a935c47 StaticDependenciesID=c1347c41cf1525ec568c9e4cf03ffe43 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-02T20:00:33.549688Z
+  Time since last request: 1.066437811 seconds.
+  importAddress: GUID: 325b3c921432821bfa3f3219166decc2 - Path: Packages/net.qrack.metrix/Runtime/MetrixBakeFormat.cs - Importer: PreviewImporter
+Importing 'GUID: 325b3c921432821bfa3f3219166decc2 - Path: Packages/net.qrack.metrix/Runtime/MetrixBakeFormat.cs - Importer: PreviewImporter' with importer (PreviewImporter)
+Imported 'GUID: 325b3c921432821bfa3f3219166decc2' -> (Import Result ID: '2a44d807e2b9253ba96aff962f862cd6') in 0.000 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=77d1b3fb270b951e506a2610101de943 DependenciesID=8d53325c3113f84eaba7ca70e307d8dc StaticDependenciesID=4e3a1b1a2f9a6086336ea63077892af4 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-02T20:00:36.507534Z
+  Time since last request: 2.951339121 seconds.
+  importAddress: GUID: 67410981e0e0258e0a622666359854c3 - Path: Packages/net.qrack.metrix/Runtime/MetrixFluid.cs - Importer: PreviewImporter
+Importing 'GUID: 67410981e0e0258e0a622666359854c3 - Path: Packages/net.qrack.metrix/Runtime/MetrixFluid.cs - Importer: PreviewImporter' with importer (PreviewImporter)
+Imported 'GUID: 67410981e0e0258e0a622666359854c3' -> (Import Result ID: '74acc4e6aa90a400f592fe7437d9ad26') in 0.000 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=6c790d867cb7ccbe7272b99d60cd39ea DependenciesID=a9200ccf005e69f7c024e14b5c2bd0d8 StaticDependenciesID=b682fac9109fc3bdad45cfa1ee268535 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Prepare
+AcceleratorClientConnectionCallback - disconnected - :0
+Unloading 26 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 26 unused Assets / (3.0 MB). Loaded Objects now: 5011.
+Memory consumption went from 200.3 MB to 197.3 MB.
+Total: 6.183031 ms (FindLiveObjects: 0.240732 ms CreateObjectMapping: 0.075062 ms MarkObjects: 5.478857 ms  DeleteObjects: 0.295906 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-02T20:04:45.363663Z
+  Time since last request: 248.84631379800001 seconds.
+  importAddress: GUID: 56a6f1a491e09372891b50704585cbb1 - Path: Assets/MetrixBakes - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 56a6f1a491e09372891b50704585cbb1 - Path: Assets/MetrixBakes - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 56a6f1a491e09372891b50704585cbb1' -> (Import Result ID: '82c7699952f2e7159264f74c2f62a390') in 0.031 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=959b3ae19351c1bc741ef3b4047c0683 DependenciesID=93ff811fb28c05e44cda768e71fb649c StaticDependenciesID=707ebb7f04c13d71c65d813f1196248c 
 Number of updated asset objects reloaded before import = 0
 Number of asset objects unloaded after import = 1
 ========================================================================
@@ -853,31 +935,150 @@ Scripting: successfully reloaded assembly
 [Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
 [Package Manager] Unable to send message (not connected to server process).
 [Package Manager] Cannot connect to Unity Package Manager local server
-- Finished resetting the current domain, in  0.388 seconds
-Domain Reload Profiling: 755ms
-	BeginReloadAssembly (133ms)
+- Finished resetting the current domain, in  0.429 seconds
+Domain Reload Profiling: 795ms
+	BeginReloadAssembly (134ms)
 		DisableScriptedObjects (4ms)
-		CreateAndSetChildDomain (35ms)
-	RebuildCommonClasses (8ms)
-	RebuildNativeTypeToScriptingClass (11ms)
-	initialDomainReloadingComplete (26ms)
-	LoadAllAssembliesAndSetupDomain (189ms)
-		LoadAssemblies (149ms)
+		CreateAndSetChildDomain (39ms)
+	RebuildCommonClasses (5ms)
+	RebuildNativeTypeToScriptingClass (6ms)
+	initialDomainReloadingComplete (24ms)
+	LoadAllAssembliesAndSetupDomain (196ms)
+		LoadAssemblies (145ms)
 		TypeCache.Refresh (4ms)
 		AnalyzeDomain (4ms)
-	FinalizeReload (388ms)
+	FinalizeReload (429ms)
 		SetupLoadedEditorAssemblies (0ms)
-			InitializePlatformSupportModulesInManaged (9ms)
-			BeforeProcessingInitializeOnLoad (59ms)
-			ProcessInitializeOnLoadAttributes (91ms)
-			ProcessInitializeOnLoadMethodAttributes (37ms)
+			InitializePlatformSupportModulesInManaged (10ms)
+			BeforeProcessingInitializeOnLoad (61ms)
+			ProcessInitializeOnLoadAttributes (87ms)
+			ProcessInitializeOnLoadMethodAttributes (42ms)
 		AwakeInstancesAfterBackupRestoration (11ms)
 Unloading 26 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 4022 unused Assets / (3.9 MB). Loaded Objects now: 5050.
-Memory consumption went from 209.8 MB to 205.9 MB.
-Total: 5.616401 ms (FindLiveObjects: 0.253406 ms CreateObjectMapping: 0.118373 ms MarkObjects: 4.447768 ms  DeleteObjects: 0.669295 ms)
+Unloading 4032 unused Assets / (5.3 MB). Loaded Objects now: 5060.
+Memory consumption went from 206.3 MB to 201.0 MB.
+Total: 6.257142 ms (FindLiveObjects: 0.282169 ms CreateObjectMapping: 0.144074 ms MarkObjects: 4.842113 ms  DeleteObjects: 0.886594 ms)
 
 Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-02T20:06:29.763565Z
+  Time since last request: 104.35844823399999 seconds.
+  importAddress: GUID: fee4553677158ea4da32345589345bcd - Path: Assets/Samples/Tachyoid/0.1.0/Example/Models/Materials/defaultMat.mat - Importer: PreviewImporter
+Importing 'GUID: fee4553677158ea4da32345589345bcd - Path: Assets/Samples/Tachyoid/0.1.0/Example/Models/Materials/defaultMat.mat - Importer: PreviewImporter' with importer (PreviewImporter)
+Imported 'GUID: fee4553677158ea4da32345589345bcd' -> (Import Result ID: '0eeb581e364625ab5e3b3e0a2013fdf8') in 0.208 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=3661687ec7336aff33362e20dfdd2748 DependenciesID=7ee584e4d50891e1b2d5549529e8999e StaticDependenciesID=f0d1fb2f68d53e706de0fa43831439d0 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 3
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-02T20:06:29.981524Z
+  Time since last request: 0.000016534 seconds.
+  importAddress: GUID: d960366646406d94e8edaac8e2953fe7 - Path: Assets/Samples/OpenRelativity/0.1.0/Example/Models/sphereTEx.fbx - Importer: PreviewImporter
+Importing 'GUID: d960366646406d94e8edaac8e2953fe7 - Path: Assets/Samples/OpenRelativity/0.1.0/Example/Models/sphereTEx.fbx - Importer: PreviewImporter' with importer (PreviewImporter)
+Imported 'GUID: d960366646406d94e8edaac8e2953fe7' -> (Import Result ID: '12694aad492f07171a5f30e731bc962a') in 0.201 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=fd8d7feb0c554912f331dc7d1e19523a DependenciesID=ef29398b21eda54f734c623c78adce02 StaticDependenciesID=08b1f891af48527c09ca92e91a6c5661 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 19
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-02T20:06:30.192853Z
+  Time since last request: 0.000023029 seconds.
+  importAddress: GUID: 2780bd4b5b9b85c418eeaad9ce612fbe - Path: Assets/Samples/OpenRelativity/0.1.0/Example/Resources/GameObjects/Blender/Materials/No Name.mat - Importer: PreviewImporter
+Importing 'GUID: 2780bd4b5b9b85c418eeaad9ce612fbe - Path: Assets/Samples/OpenRelativity/0.1.0/Example/Resources/GameObjects/Blender/Materials/No Name.mat - Importer: PreviewImporter' with importer (PreviewImporter)
+Imported 'GUID: 2780bd4b5b9b85c418eeaad9ce612fbe' -> (Import Result ID: '64a917d545eda4499ea28ea6b366d8a6') in 0.004 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=965b80351200115cd17c4a24c2fea17a DependenciesID=ccf4cbdde46609ba6af930ce24fc9f04 StaticDependenciesID=97ca2e9ba0ea977dbfb958be4c440315 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-02T20:06:30.20592Z
+  Time since last request: 0.000030163 seconds.
+  importAddress: GUID: de7bcd7787efe6341aa36683f5e73c45 - Path: Assets/Samples/Tachyoid/0.1.0/Example/Models/Materials/No Name.mat - Importer: PreviewImporter
+Importing 'GUID: de7bcd7787efe6341aa36683f5e73c45 - Path: Assets/Samples/Tachyoid/0.1.0/Example/Models/Materials/No Name.mat - Importer: PreviewImporter' with importer (PreviewImporter)
+Imported 'GUID: de7bcd7787efe6341aa36683f5e73c45' -> (Import Result ID: 'fd16dc56c9a138c68eddecc20634fa67') in 0.004 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=1921af236f14a1d875303758bb9c5cfe DependenciesID=6c70d448ec242723b22fb970c62a9380 StaticDependenciesID=b6dbb0e4c689db55feed39bf02b087db 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-02T20:06:30.21916Z
+  Time since last request: 0.000296571 seconds.
+  importAddress: GUID: ee77c4c4748b20e46a743ebcf838d71b - Path: Assets/Samples/Tachyoid/0.1.0/Example/Models/sphereTEx.fbx - Importer: PreviewImporter
+Importing 'GUID: ee77c4c4748b20e46a743ebcf838d71b - Path: Assets/Samples/Tachyoid/0.1.0/Example/Models/sphereTEx.fbx - Importer: PreviewImporter' with importer (PreviewImporter)
+Imported 'GUID: ee77c4c4748b20e46a743ebcf838d71b' -> (Import Result ID: '926f5014301e6e44d6bd5ed537dde2b5') in 0.025 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=27d6a9aea88e5cb1a010685df0879267 DependenciesID=e217cca0c50dc301e773c50843e827fb StaticDependenciesID=5845ff6aacd5a373705d87f10ad47910 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 19
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-02T20:06:31.405981Z
+  Time since last request: 1.153907113 seconds.
+  importAddress: GUID: 2f34e773d7e501440b8d8091b7896540 - Path: Assets/Samples/Qrack/0.1.0/Example/Models/Materials/No Name.mat - Importer: PreviewImporter
+Importing 'GUID: 2f34e773d7e501440b8d8091b7896540 - Path: Assets/Samples/Qrack/0.1.0/Example/Models/Materials/No Name.mat - Importer: PreviewImporter' with importer (PreviewImporter)
+Imported 'GUID: 2f34e773d7e501440b8d8091b7896540' -> (Import Result ID: '6337cb4335823536e9e4175297e76bfe') in 0.003 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=0f6cb446130eb41a216599794d2e9037 DependenciesID=5216e632a5992a4a3ecf3b2c65ca64aa StaticDependenciesID=a9f975b9f8d91b968d9fb3696213112a 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-02T20:06:33.658774Z
+  Time since last request: 2.24140932 seconds.
+  importAddress: GUID: 5f4239d5502bd30499611de1c5b6693e - Path: Assets/Samples/Qrack/0.1.0/Example/Materials/relativityUnlit.mat - Importer: PreviewImporter
+Importing 'GUID: 5f4239d5502bd30499611de1c5b6693e - Path: Assets/Samples/Qrack/0.1.0/Example/Materials/relativityUnlit.mat - Importer: PreviewImporter' with importer (PreviewImporter)
+Imported 'GUID: 5f4239d5502bd30499611de1c5b6693e' -> (Import Result ID: 'fb39d5aeb4d75090c300a6e4b7091dab') in 0.008 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=bdd0199738bf144cabd38db5a6353ca3 DependenciesID=7723c5d5253f7569b5fc645a62654b86 StaticDependenciesID=3b9c758bfdcf55d42c8effd74a586000 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 5
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-02T20:07:17.286561Z
+  Time since last request: 43.6116393 seconds.
+  importAddress: GUID: fcada8838dd650c4db546c2cfd105c2e - Path: Assets/Samples/Tachyoid/0.1.0/Example/Models/relativitylogo.fbx - Importer: PreviewImporter
+Importing 'GUID: fcada8838dd650c4db546c2cfd105c2e - Path: Assets/Samples/Tachyoid/0.1.0/Example/Models/relativitylogo.fbx - Importer: PreviewImporter' with importer (PreviewImporter)
+MaterialLocation.External is obsolete. External Material Location is no longer supported. (Assets/Samples/Tachyoid/0.1.0/Example/Models/relativitylogo.fbx)
+Imported 'GUID: fcada8838dd650c4db546c2cfd105c2e' -> (Import Result ID: '2ebd1902e43cead8e8f5f1c21331de5f') in 0.009 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=f779c102672a15617d83e4b47262642c DependenciesID=152163fcf24ff23e02c6ee75594123cc StaticDependenciesID=76024616864ee5f09a60f183f8c70d77 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 13
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-02T20:07:17.30321Z
+  Time since last request: 0.000135213 seconds.
+  importAddress: GUID: 250a59182ec3aff49b45f7f0b0e59512 - Path: Assets/Samples/Qrack/0.1.0/Example/Models/cube.fbx - Importer: PreviewImporter
+Importing 'GUID: 250a59182ec3aff49b45f7f0b0e59512 - Path: Assets/Samples/Qrack/0.1.0/Example/Models/cube.fbx - Importer: PreviewImporter' with importer (PreviewImporter)
+MaterialLocation.External is obsolete. External Material Location is no longer supported. (Assets/Samples/Qrack/0.1.0/Example/Models/cube.fbx)
+Imported 'GUID: 250a59182ec3aff49b45f7f0b0e59512' -> (Import Result ID: '3effb888fa2c927d441c5ab600a18e5c') in 0.012 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=09d40cabf7923dc0465d0a3786603d39 DependenciesID=481b06538b95cf05721c2182b43a98f9 StaticDependenciesID=e1cf548aeb845cb6c57367990e38173f 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 19
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-02T20:07:17.322822Z
+  Time since last request: 0.000348421 seconds.
+  importAddress: GUID: bf3009c9ece472f489bc328e320f7b96 - Path: Assets/Samples/OpenRelativity/0.1.0/Example/Models/RoomHighLOD.obj - Importer: PreviewImporter
+Importing 'GUID: bf3009c9ece472f489bc328e320f7b96 - Path: Assets/Samples/OpenRelativity/0.1.0/Example/Models/RoomHighLOD.obj - Importer: PreviewImporter' with importer (PreviewImporter)
+Imported 'GUID: bf3009c9ece472f489bc328e320f7b96' -> (Import Result ID: 'eff8e3b0fdf1ddf384121c99fff463d8') in 0.012 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=b3e58af6bb85ae82183b6269a02c15b0 DependenciesID=862e8f4d99579014df6cde0f1992a6d5 StaticDependenciesID=1bf2e59b79af5d69dfd072dc564dc890 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 10
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-02T20:07:20.38513Z
+  Time since last request: 3.042757096 seconds.
+  importAddress: GUID: a55862eb51951f64a8bc71381e4250aa - Path: Assets/Samples/Tachyoid/0.1.0/Example/Models/CubeHighLOD.obj - Importer: PreviewImporter
+Importing 'GUID: a55862eb51951f64a8bc71381e4250aa - Path: Assets/Samples/Tachyoid/0.1.0/Example/Models/CubeHighLOD.obj - Importer: PreviewImporter' with importer (PreviewImporter)
+Imported 'GUID: a55862eb51951f64a8bc71381e4250aa' -> (Import Result ID: '3dcd2b2b0a8913d6cff176571f175382') in 0.011 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=9fc4ac77b70470f3fca59db202b33ead DependenciesID=3dc30b9962554f9463c6e48007fcf30f StaticDependenciesID=8f7a8dccbf0aff459340d06db625e1ef 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 9
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-02T20:07:20.852549Z
+  Time since last request: 0.44915352 seconds.
+  importAddress: GUID: 7ed6cfed6aa225a4c8dfb79aa0d34eaf - Path: Assets/Samples/Qrack/0.1.0/Example/Models/Room.obj - Importer: PreviewImporter
+Importing 'GUID: 7ed6cfed6aa225a4c8dfb79aa0d34eaf - Path: Assets/Samples/Qrack/0.1.0/Example/Models/Room.obj - Importer: PreviewImporter' with importer (PreviewImporter)
+Imported 'GUID: 7ed6cfed6aa225a4c8dfb79aa0d34eaf' -> (Import Result ID: '09d44c6e0c1c4f95cf8789699bac9291') in 0.009 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=b42c314b9b157ae6cf34437fd462cf86 DependenciesID=d6f52228dad74da4cb70275d22bcb3ab StaticDependenciesID=d769ea56765d05a5115054ffe52a7822 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 9
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-02T20:07:20.916381Z
+  Time since last request: 0.047912409 seconds.
+  importAddress: GUID: 46cc4375ebd7eb44da34ef8b778af169 - Path: Assets/Samples/Tachyoid/0.1.0/Example/Models/RoomHighLOD.obj - Importer: PreviewImporter
+Importing 'GUID: 46cc4375ebd7eb44da34ef8b778af169 - Path: Assets/Samples/Tachyoid/0.1.0/Example/Models/RoomHighLOD.obj - Importer: PreviewImporter' with importer (PreviewImporter)
+Imported 'GUID: 46cc4375ebd7eb44da34ef8b778af169' -> (Import Result ID: 'b63dfae0c8be4b93fbc8fc0c63eb5c27') in 0.016 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=75ce03b51291586e7f6c18a2715ce24f DependenciesID=fc596193ac78adb43a750e853298d483 StaticDependenciesID=063e961fad85de23a9c3a60151047365 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 9
 ========================================================================
 Received Prepare
 AcceleratorClientConnectionCallback - disconnected - :0
@@ -902,141 +1103,28 @@ Scripting: successfully reloaded assembly
 [Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
 [Package Manager] Unable to send message (not connected to server process).
 [Package Manager] Cannot connect to Unity Package Manager local server
-- Finished resetting the current domain, in  0.347 seconds
-Domain Reload Profiling: 691ms
-	BeginReloadAssembly (116ms)
-		DisableScriptedObjects (6ms)
-		CreateAndSetChildDomain (26ms)
-	RebuildCommonClasses (5ms)
-	RebuildNativeTypeToScriptingClass (6ms)
-	initialDomainReloadingComplete (22ms)
-	LoadAllAssembliesAndSetupDomain (193ms)
-		LoadAssemblies (137ms)
-		TypeCache.Refresh (5ms)
-		AnalyzeDomain (4ms)
-	FinalizeReload (348ms)
-		SetupLoadedEditorAssemblies (0ms)
-			InitializePlatformSupportModulesInManaged (10ms)
-			BeforeProcessingInitializeOnLoad (63ms)
-			ProcessInitializeOnLoadAttributes (89ms)
-			ProcessInitializeOnLoadMethodAttributes (37ms)
-		AwakeInstancesAfterBackupRestoration (14ms)
-Unloading 26 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 4022 unused Assets / (4.6 MB). Loaded Objects now: 5052.
-Memory consumption went from 209.9 MB to 205.2 MB.
-Total: 5.417243 ms (FindLiveObjects: 0.294359 ms CreateObjectMapping: 0.119437 ms MarkObjects: 4.231027 ms  DeleteObjects: 0.642500 ms)
-
-Prepare: number of updated asset objects reloaded= 0
-========================================================================
-Received Prepare
-AcceleratorClientConnectionCallback - disconnected - :0
-Begin MonoManager ReloadAssembly
-'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
-'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
-Native extension for LinuxStandalone target not found
-[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
-[Package Manager] Unable to send message (not connected to server process).
-[Package Manager] Cannot connect to Unity Package Manager local server
-[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
-[Package Manager] Unable to send message (not connected to server process).
-[Package Manager] Cannot connect to Unity Package Manager local server
-Native extension for Android target not found
-[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
-[Package Manager] Unable to send message (not connected to server process).
-[Package Manager] Cannot connect to Unity Package Manager local server
-ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
-Scripting: successfully reloaded assembly
-[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
-[Package Manager] Unable to send message (not connected to server process).
-[Package Manager] Cannot connect to Unity Package Manager local server
-- Finished resetting the current domain, in  0.351 seconds
-Domain Reload Profiling: 701ms
-	BeginReloadAssembly (119ms)
-		DisableScriptedObjects (8ms)
-		CreateAndSetChildDomain (23ms)
-	RebuildCommonClasses (5ms)
-	RebuildNativeTypeToScriptingClass (6ms)
-	initialDomainReloadingComplete (23ms)
-	LoadAllAssembliesAndSetupDomain (196ms)
-		LoadAssemblies (139ms)
-		TypeCache.Refresh (4ms)
-		AnalyzeDomain (4ms)
-	FinalizeReload (351ms)
-		SetupLoadedEditorAssemblies (0ms)
-			InitializePlatformSupportModulesInManaged (9ms)
-			BeforeProcessingInitializeOnLoad (61ms)
-			ProcessInitializeOnLoadAttributes (93ms)
-			ProcessInitializeOnLoadMethodAttributes (38ms)
-		AwakeInstancesAfterBackupRestoration (14ms)
-Unloading 26 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 4022 unused Assets / (5.0 MB). Loaded Objects now: 5054.
-Memory consumption went from 210.1 MB to 205.1 MB.
-Total: 6.736622 ms (FindLiveObjects: 0.372875 ms CreateObjectMapping: 0.192477 ms MarkObjects: 5.358154 ms  DeleteObjects: 0.693847 ms)
-
-Prepare: number of updated asset objects reloaded= 0
-========================================================================
-Received Prepare
-AcceleratorClientConnectionCallback - disconnected - :0
-Begin MonoManager ReloadAssembly
-'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
-'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
-Native extension for LinuxStandalone target not found
-[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
-[Package Manager] Unable to send message (not connected to server process).
-[Package Manager] Cannot connect to Unity Package Manager local server
-[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
-[Package Manager] Unable to send message (not connected to server process).
-[Package Manager] Cannot connect to Unity Package Manager local server
-Native extension for Android target not found
-[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
-[Package Manager] Unable to send message (not connected to server process).
-[Package Manager] Cannot connect to Unity Package Manager local server
-ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
-Scripting: successfully reloaded assembly
-[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
-[Package Manager] Unable to send message (not connected to server process).
-[Package Manager] Cannot connect to Unity Package Manager local server
-- Finished resetting the current domain, in  0.358 seconds
-Domain Reload Profiling: 694ms
-	BeginReloadAssembly (115ms)
-		DisableScriptedObjects (6ms)
-		CreateAndSetChildDomain (25ms)
+- Finished resetting the current domain, in  0.357 seconds
+Domain Reload Profiling: 712ms
+	BeginReloadAssembly (125ms)
+		DisableScriptedObjects (14ms)
+		CreateAndSetChildDomain (29ms)
 	RebuildCommonClasses (5ms)
 	RebuildNativeTypeToScriptingClass (7ms)
-	initialDomainReloadingComplete (22ms)
-	LoadAllAssembliesAndSetupDomain (186ms)
-		LoadAssemblies (130ms)
+	initialDomainReloadingComplete (23ms)
+	LoadAllAssembliesAndSetupDomain (195ms)
+		LoadAssemblies (137ms)
 		TypeCache.Refresh (4ms)
 		AnalyzeDomain (4ms)
-	FinalizeReload (359ms)
+	FinalizeReload (357ms)
 		SetupLoadedEditorAssemblies (0ms)
 			InitializePlatformSupportModulesInManaged (10ms)
-			BeforeProcessingInitializeOnLoad (67ms)
-			ProcessInitializeOnLoadAttributes (92ms)
+			BeforeProcessingInitializeOnLoad (64ms)
+			ProcessInitializeOnLoadAttributes (87ms)
 			ProcessInitializeOnLoadMethodAttributes (38ms)
-		AwakeInstancesAfterBackupRestoration (14ms)
+		AwakeInstancesAfterBackupRestoration (16ms)
 Unloading 26 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 4022 unused Assets / (5.0 MB). Loaded Objects now: 5056.
-Memory consumption went from 210.2 MB to 205.2 MB.
-Total: 5.869358 ms (FindLiveObjects: 0.393030 ms CreateObjectMapping: 0.179309 ms MarkObjects: 4.507911 ms  DeleteObjects: 0.680507 ms)
+Unloading 4032 unused Assets / (4.5 MB). Loaded Objects now: 5128.
+Memory consumption went from 208.4 MB to 203.9 MB.
+Total: 5.687183 ms (FindLiveObjects: 0.364597 ms CreateObjectMapping: 0.169611 ms MarkObjects: 4.418540 ms  DeleteObjects: 0.640822 ms)
 
 Prepare: number of updated asset objects reloaded= 0
-========================================================================
-Received Prepare
-AcceleratorClientConnectionCallback - disconnected - :0
-Unloading 26 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 26 unused Assets / (3.0 MB). Loaded Objects now: 5056.
-Memory consumption went from 208.2 MB to 205.2 MB.
-Total: 5.209520 ms (FindLiveObjects: 0.241213 ms CreateObjectMapping: 0.068232 ms MarkObjects: 4.429097 ms  DeleteObjects: 0.339107 ms)
-
-Prepare: number of updated asset objects reloaded= 0
-Editor requested this worker to shutdown with reason: Editor is closing down
-AcceleratorClientConnectionCallback - disconnected - :0
-AssetImportWorker is now disconnected from the server
-Process exiting
-[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0
-
-SDL leaked 2 allocations
-Turn on UNITY_SDL_ALLOCATION_TRACKING for detailed information.
-Vulkan PSO: data extracted [new size=36, old size=36, incomplete=0]
-Vulkan PSO: Pipeline cache has not changed skipping save handle[2a59efb0]

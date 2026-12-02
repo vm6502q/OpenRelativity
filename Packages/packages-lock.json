@@ -203,6 +203,14 @@
       },
       "url": "https://packages.unity.com"
     },
+    "net.qrack.metrix": {
+      "version": "file:net.qrack.metrix",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "net.qrack.openrelativity": "0.1.0"
+      }
+    },
     "net.qrack.openrelativity": {
       "version": "file:net.qrack.openrelativity",
       "depth": 0,

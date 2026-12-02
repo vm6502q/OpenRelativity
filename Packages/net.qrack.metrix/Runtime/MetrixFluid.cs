@@ -84,8 +84,6 @@ public class MetrixFluid : MonoBehaviour {
 
   [Header("Gravity (true game-world physics)")]
   public GravitySource gravity = GravitySource.UnityPhysicsGravity;
-  [Tooltip("OpenRelativity's GetMetric time component (index [3,3]) grows toward LOWER potential for both RindlerGravity and Schwarzschild, so the potential is taken as -c^2 (N - N_center). Tick to use +c^2 (N - N_center) instead.")]
-  public bool rawConformalMapSign = false;
 
   [Header("Initial condition")]
   public List<Blob> blobs = new List<Blob> { new Blob() };
@@ -194,7 +192,7 @@ public class MetrixFluid : MonoBehaviour {
     public Vector3 g;             // Physics.gravity
     public Vector3 worldCenter;
     public ConformalMap cmap;
-    public float cGameSqr, lapseCenter, cmapSign;
+    public float cGameSqr, lapseCenter;
 
     public override bool IsUniform { get { return false; } }
 
@@ -231,8 +229,9 @@ public class MetrixFluid : MonoBehaviour {
       if (owner.gravity == GravitySource.UnityPhysicsGravity) {
         phi = -Vector3.Dot(g, world - worldCenter);
       } else if (owner.gravity == GravitySource.ConformalMapMetric && cmap != null) {
+        // Lapse N = sqrt(g_tt) (time component last); weak field: N ~ 1 + Phi/c^2.
         float n = Mathf.Sqrt(Mathf.Max(0, cmap.GetMetric(world)[3, 3]));
-        phi = cmapSign * cGameSqr * (n - lapseCenter);
+        phi = cGameSqr * (n - lapseCenter);
       }
       v = potScale * phi;
     }
@@ -259,7 +258,7 @@ public class MetrixFluid : MonoBehaviour {
     var fields = new UnityFields {
       owner = this, map = map, localToWorld = transform.localToWorldMatrix, coinM = coinM,
       coinK = coinK, potScale = (float)(meff / (cf * cf)), g = Physics.gravity,
-      worldCenter = transform.position, cmapSign = rawConformalMapSign ? 1 : -1 };
+      worldCenter = transform.position };
     if (gravity == GravitySource.ConformalMapMetric) {
       GameState state = FindAnyObjectByType<GameState>();  // GameState.Instance throws if none exists
       if (state == null || state.conformalMap == null) {
