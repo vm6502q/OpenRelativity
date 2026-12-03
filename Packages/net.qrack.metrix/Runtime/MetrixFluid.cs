@@ -52,6 +52,9 @@ public class MetrixFluid : MonoBehaviour {
     public float weight = 1;
     [Tooltip("Initial drift velocity, local space, world units per second (keep well below fluidLightSpeed)")]
     public Vector3 velocity = Vector3.zero;
+    [Tooltip("Quantum phase, degrees. Only phase RELATIVE to other blobs is observable: where blobs meet, " +
+             "0 vs 180 swaps bright and dark interference fringes (e.g. a bright vs dark center).")]
+    public float phase = 0;
   }
 
   [Header("Lattice")]
@@ -108,6 +111,12 @@ public class MetrixFluid : MonoBehaviour {
   [Header("Bake")]
   public int frames = 240;
   public int stepsPerFrame = 8;
+  [Tooltip("Also bake the fluid velocity per site (from the walk's exact probability current), for flow-mapped " +
+           "textures, foam or motion blur. Adds dims x 2 bytes per site to the file.")]
+  public bool bakeVelocity = false;
+  [Tooltip("Velocity time-filter window, in Compton periods. The walk's instantaneous current trembles at the " +
+           "Compton frequency (Zitterbewegung) though the density barely shows it; about 2 periods smooths it.")]
+  public float velocityFilterPeriods = 2;
   [Tooltip("Asset path of the baked .bytes file")]
   public string bakePath = "Assets/MetrixBakes/fluid.bytes";
   public TextAsset bakedOutput;
@@ -318,7 +327,9 @@ public class MetrixFluid : MonoBehaviour {
     var blobK = new double[nb][];
     var blobVr = new double[nb][];
     var blobVi = new double[nb][];
+    var blobPh = new double[nb];
     for (int bi = 0; bi < nb; ++bi) {
+      blobPh[bi] = blobs[bi].phase * Math.PI / 180;
       var b = blobs[bi];
       double[] pc = map.PrimitiveOf(b.center);
       double[] pcd = new double[dimensions];
@@ -366,7 +377,7 @@ public class MetrixFluid : MonoBehaviour {
         for (int bi = 0; bi < nb; ++bi) {
           var b = blobs[bi];
           double sig = Math.Max(b.radius, 1e-6f) / latticeSpacing;
-          double d2 = 0, ph = 0;
+          double d2 = 0, ph = blobPh[bi];
           for (int a = 0; a < dimensions; ++a) {
             double dr = r[a] - blobR[bi][a];
             d2 += dr * dr;
@@ -402,7 +413,9 @@ public class MetrixFluid : MonoBehaviour {
         densityScale = 0; // assigned below
         var knobs = new FluidKnobs {
           Pressure = pressure, PressureG = pressureStrength, PressureGamma = pressureGamma,
-          Viscosity = viscosity, ViscKappa = viscosityStrength, ViscAlpha = viscosityFilterAlpha };
+          Viscosity = viscosity, ViscKappa = viscosityStrength, ViscAlpha = viscosityFilterAlpha,
+          FlowFilter = bakeVelocity,
+          FlowAlpha = Mathf.Clamp01(1 / Mathf.Max(velocityFilterPeriods * ComptonPeriodSteps, 1)) };
         var walk = new SparseWalk(shape, tileSize, fields, knobs);
         walk.SetAmplitudes(lo, size, fill);
         // Site probability is |psi|^2 summed over the D directions.
@@ -468,7 +481,8 @@ public class MetrixFluid : MonoBehaviour {
       Directory.CreateDirectory(dir);
     }
     var header = new MetrixBakeHeader { Dims = dimensions, TileSize = tileSize, LatticeSpacing = latticeSpacing,
-                                        FrameCount = frames, FrameSeconds = FrameSeconds };
+                                        FrameCount = frames, FrameSeconds = FrameSeconds,
+                                        Flags = bakeVelocity ? MetrixBakeHeader.FlagVelocity : 0 };
     int[] shape = LatticeShape;
     for (int a = 0; a < dimensions; ++a) {
       header.Shape[a] = shape[a];
@@ -481,6 +495,7 @@ public class MetrixFluid : MonoBehaviour {
       var keys = new List<long>();
       var slots = new List<int>();
       var dens = new float[walk.Bd];
+      var cur = bakeVelocity ? new float[walk.Bd * dimensions] : null;
       for (int f = 0; f < frames; ++f) {
         walk.Occupied(keys, slots);
         float mx = 0;
@@ -493,6 +508,27 @@ public class MetrixFluid : MonoBehaviour {
         w.Write(keys.Count);
         w.Write(mx);
         float q = mx > 0 ? 65535f / mx : 0;
+        // Velocity = c_f * j_bar / rho_bar (time-filtered current, see
+        // velocityFilterPeriods), only where the quantized density is nonzero.
+        // |j| <= rho at every step, so the speed never exceeds fluidLightSpeed.
+        float rhoMin = 0.5f / Math.Max(q, 1e-30f), vmax = 0;
+        if (bakeVelocity) {
+          foreach (int s in slots) {
+            walk.TileDensity(s, dens);
+            walk.TileFlow(s, cur, 1e-30f);
+            for (int l = 0; l < dens.Length; ++l) {
+              if (dens[l] < rhoMin) {
+                continue;
+              }
+              for (int a = 0; a < dimensions; ++a) {
+                vmax = Math.Max(vmax, Math.Abs(cur[l * dimensions + a]));
+              }
+            }
+          }
+          vmax *= fluidLightSpeed;
+          w.Write(vmax);
+        }
+        float vq = vmax > 0 ? 32767f * fluidLightSpeed / vmax : 0;
         for (int t = 0; t < keys.Count; ++t) {
           int tx, ty, tz;
           walk.TileCoords(keys[t], out tx, out ty, out tz);
@@ -502,6 +538,16 @@ public class MetrixFluid : MonoBehaviour {
           walk.TileDensity(slots[t], dens);
           for (int l = 0; l < dens.Length; ++l) {
             w.Write((ushort)Math.Min(65535f, Mathf.Round(dens[l] * q)));
+          }
+          if (bakeVelocity) {
+            walk.TileFlow(slots[t], cur, 1e-30f);
+            for (int l = 0; l < dens.Length; ++l) {
+              bool live = dens[l] >= rhoMin;
+              for (int a = 0; a < dimensions; ++a) {
+                float c = live ? Mathf.Round(cur[l * dimensions + a] * vq) : 0;
+                w.Write((short)Math.Max(-32767f, Math.Min(32767f, c)));
+              }
+            }
           }
         }
         if (f + 1 < frames) {

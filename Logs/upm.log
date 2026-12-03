@@ -119,3 +119,43 @@ params: {}
 [2026-12-02T21:10:07.018Z][INFO] project:list-packages --> 200 (349 ms)
 [2026-12-02T21:10:07.241Z][INFO] project:add-dependency --> 200 (1396 ms)
 [2026-12-02T21:10:07.280Z][INFO] project:add-dependency --> 200 (1425 ms)
+[2026-12-02T21:58:39.743Z][INFO] project:list-packages <-- Request received
+params: {}
+[2026-12-02T21:58:40.334Z][INFO] project:list-packages <-- Request received
+params: {}
+[2026-12-02T21:58:40.828Z][INFO] project:list-packages --> 200 (494 ms)
+[2026-12-02T21:58:40.828Z][INFO] project:list-packages --> 200 (1085 ms)
+[2026-12-02T23:58:13.726Z][INFO] project:list-packages <-- Request received
+params: {}
+[2026-12-02T23:58:14.225Z][INFO] project:list-packages <-- Request received
+params: {}
+[2026-12-02T23:58:14.832Z][INFO] project:list-packages --> 200 (1106 ms)
+[2026-12-02T23:58:14.833Z][INFO] project:list-packages --> 200 (608 ms)
+[2026-12-03T01:57:55.350Z][INFO] project:list-packages <-- Request received
+params: {}
+[2026-12-03T01:57:55.848Z][INFO] project:list-packages <-- Request received
+params: {}
+[2026-12-03T01:57:56.513Z][INFO] project:list-packages --> 200 (665 ms)
+[2026-12-03T01:57:56.513Z][INFO] project:list-packages --> 200 (1163 ms)
+[2026-12-03T02:07:03.122Z][INFO] project:add-dependency <-- Request received
+params: {
+  "packageId": "com.unity.toolchain.linux-x86_64-linux"
+}
+[2026-12-03T02:07:03.132Z][INFO] project:add-dependency <-- Request received
+params: {
+  "packageId": "com.unity.sdk.linux-x86_64"
+}
+[2026-12-03T02:07:03.328Z][INFO] project:list-packages <-- Request received
+params: {}
+[2026-12-03T02:07:03.375Z][INFO] project:list-packages --> 200 (47 ms)
+[2026-12-03T02:07:03.471Z][INFO] config:project:get-registries <-- Request received
+params: {}
+[2026-12-03T02:07:03.477Z][INFO] config:project:get-registries --> 200 (6 ms)
+[2026-12-03T02:07:03.942Z][INFO] packages:get-all-packageinfo <-- Request received
+params: {}
+[2026-12-03T02:07:03.971Z][INFO] project:list-packages <-- Request received
+params: {}
+[2026-12-03T02:07:04.230Z][INFO] packages:get-all-packageinfo --> 200 (288 ms)
+[2026-12-03T02:07:04.272Z][INFO] project:list-packages --> 200 (301 ms)
+[2026-12-03T02:07:04.672Z][INFO] project:add-dependency --> 200 (1550 ms)
+[2026-12-03T02:07:04.712Z][INFO] project:add-dependency --> 200 (1580 ms)

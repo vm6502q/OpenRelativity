@@ -9376,3 +9376,186 @@ Unhandled description string ]
 Asset Pipeline Refresh (id=dc416bee3a5269ee088aff4f106d8f17): Total: 0.035 seconds - Initiated by RefreshV2(ForceSynchronousImport)
 [Licensing::Client] Successfully resolved entitlement details
 Asset Pipeline Refresh (id=f9d7b312ede4f287b891c6d1bd5f652d): Total: 0.045 seconds - Initiated by RefreshV2(ForceSynchronousImport)
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated access token: "3zOIBZmm"... (expires: 2026-12-02T23:58:09Z)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated access token: "1QpiEP7M"... (expires: 2026-12-03T01:57:54Z)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated access token: "l32W0idD"... (expires: 2026-12-03T03:57:50Z)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+[Licensing::Client] Successfully resolved entitlement details
+Starting: /home/iamu/Unity/Hub/Editor/6000.6.8f1/Editor/Data/Tools/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/2400b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: /home/iamu/GitHub/OpenRelativity
+ExitCode: 0 Duration: 1s739ms
+[           0s] Csc Library/Bee/artifacts/2400b0aE.dag/net.qrack.metrix.core.dll (+2 others) [CacheMiss 8603c8f901cbc6dae328ea8e82d9c7e000000000000000000000000000000006]
+[667/889    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[869/889    1s] Csc Library/Bee/artifacts/2400b0aE.dag/net.qrack.metrix.core.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/2400b0aE.dag/net.qrack.metrix.core.dll (+2 others) [CacheWrite 8603c8f901cbc6dae328ea8e82d9c7e000000000000000000000000000000006]
+[           0s] Csc Library/Bee/artifacts/2400b0aE.dag/net.qrack.metrix.tests.dll (+2 others) [CacheMiss e84c2985dc3955dfed996f03c1d04a3200000000000000000000000000000006]
+[           0s] Csc Library/Bee/artifacts/2400b0aE.dag/net.qrack.metrix.dll (+2 others) [CacheMiss d3160dba5630c366e06d7936ed5e156100000000000000000000000000000006]
+[870/889    0s] ILPostProcess Library/Bee/artifacts/2400b0aE.dag/post-processed/net.qrack.metrix.core.dll (+pdb)
+Processing assembly Library/Bee/artifacts/2400b0aE.dag/net.qrack.metrix.core.dll, with 138 defines and 137 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[871/889    0s] CopyFiles Library/ScriptAssemblies/net.qrack.metrix.core.pdb
+[872/889    0s] CopyFiles Library/ScriptAssemblies/net.qrack.metrix.core.dll
+[873/889    0s] Csc Library/Bee/artifacts/2400b0aE.dag/net.qrack.metrix.tests.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/2400b0aE.dag/net.qrack.metrix.tests.dll (+2 others) [CacheWrite e84c2985dc3955dfed996f03c1d04a3200000000000000000000000000000006]
+[874/889    0s] ILPostProcess Library/Bee/artifacts/2400b0aE.dag/post-processed/net.qrack.metrix.tests.dll (+pdb)
+Processing assembly Library/Bee/artifacts/2400b0aE.dag/net.qrack.metrix.tests.dll, with 136 defines and 303 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[875/889    0s] CopyFiles Library/ScriptAssemblies/net.qrack.metrix.tests.dll
+[876/889    0s] CopyFiles Library/ScriptAssemblies/net.qrack.metrix.tests.pdb
+[877/889    0s] Csc Library/Bee/artifacts/2400b0aE.dag/net.qrack.metrix.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/2400b0aE.dag/net.qrack.metrix.dll (+2 others) [CacheWrite d3160dba5630c366e06d7936ed5e156100000000000000000000000000000006]
+[           0s] Csc Library/Bee/artifacts/2400b0aE.dag/net.qrack.metrix.editor.dll (+2 others) [CacheMiss 2c4aaec13472166b09e58d7ea13b4a2d00000000000000000000000000000006]
+[878/889    0s] ILPostProcess Library/Bee/artifacts/2400b0aE.dag/post-processed/net.qrack.metrix.dll (+pdb)
+Processing assembly Library/Bee/artifacts/2400b0aE.dag/net.qrack.metrix.dll, with 138 defines and 281 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[879/889    0s] CopyFiles Library/ScriptAssemblies/net.qrack.metrix.dll
+[880/889    0s] CopyFiles Library/ScriptAssemblies/net.qrack.metrix.pdb
+[881/889    0s] Csc Library/Bee/artifacts/2400b0aE.dag/net.qrack.metrix.editor.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/2400b0aE.dag/net.qrack.metrix.editor.dll (+2 others) [CacheWrite 2c4aaec13472166b09e58d7ea13b4a2d00000000000000000000000000000006]
+[882/889    0s] ILPostProcess Library/Bee/artifacts/2400b0aE.dag/post-processed/net.qrack.metrix.editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/2400b0aE.dag/net.qrack.metrix.editor.dll, with 136 defines and 307 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[883/889    0s] CopyFiles Library/ScriptAssemblies/net.qrack.metrix.editor.pdb
+[884/889    0s] CopyFiles Library/ScriptAssemblies/net.qrack.metrix.editor.dll
+[885/889    0s] Csc Library/Bee/artifacts/2400b0aE.dag/Assembly-CSharp.dll (+2 others)
+[886/889    0s] ILPostProcess Library/Bee/artifacts/2400b0aE.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/2400b0aE.dag/Assembly-CSharp.dll, with 138 defines and 338 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[887/889    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
+[888/889    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+*** Tundra build success (1.70 seconds), 21 items updated, 889 evaluated
+Total cache size 57269972
+Total cache size after purge 57269972, took 00:00:00.0267857
+Reloading assemblies after forced synchronous recompile.
+Begin MonoManager ReloadAssembly
+[Licensing::Client] Successfully resolved entitlement details
+Native extension for LinuxStandalone target not found
+Native extension for Android target not found
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+Unhandled description string [
+Unhandled description string ]
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+Unhandled description string [
+Unhandled description string ]
+- Finished resetting the current domain, in  1.064 seconds
+Domain Reload Profiling: 1524ms
+	BeginReloadAssembly (248ms)
+		DisableScriptedObjects (62ms)
+		CreateAndSetChildDomain (87ms)
+	RebuildCommonClasses (7ms)
+	RebuildNativeTypeToScriptingClass (7ms)
+	initialDomainReloadingComplete (26ms)
+	LoadAllAssembliesAndSetupDomain (171ms)
+		LoadAssemblies (55ms)
+		TypeCache.Refresh (6ms)
+		AnalyzeDomain (66ms)
+			BuildScriptInfoCaches (50ms)
+			ResolveRequiredComponents (15ms)
+	FinalizeReload (1065ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (13ms)
+			BeforeProcessingInitializeOnLoad (144ms)
+			ProcessInitializeOnLoadAttributes (139ms)
+			ProcessInitializeOnLoadMethodAttributes (60ms)
+		AwakeInstancesAfterBackupRestoration (389ms)
+Importing 'GUID: 61ae8f264a44aa873b99521dee56505d - Path: Packages/net.qrack.metrix/README.md' with importer (TextScriptImporter)
+Imported 'GUID: 61ae8f264a44aa873b99521dee56505d' -> (Import Result ID: '62bccafc94dee87202299d77b08bb3e8') in 0.006 seconds [static dependencies only]. Details - ImportResultOutputID=d722cdd7af656ac8b98ea71c75c8951a DependenciesID=5142f02113c6a600f1e04c1d02b6e5eb StaticDependenciesID=df5dfb4eed274ea09e824793e27c1d45 
+
+Asset Pipeline Refresh (id=7483d77fa002b25c8a047ac3cccfe656): Total: 3.787 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=1 ms, native=1356 ms
+		Asset DB Callback time: managed=61 ms, native=1 ms
+		Scripting: domain reloads=1, domain reload time=473 ms, compile time=1892 ms, other=0 ms
+		Project Asset Count: scripts=1079, non-scripts=1843
+		Asset File Changes: new=0, changed=6, moved=0, deleted=0
+		Scan Filter Count: 1
+	InvokePackagesCallback: 0.565ms
+	ApplyChangesToAssetFolders: 0.221ms
+	Scan: 228.827ms
+	Collect global state as custom dependencies: 1.540ms
+	OnSourceAssetsModified: 0.464ms
+	ProcessAssetsWithTransientArtifactChanges: 2.252ms
+	CategorizeAssets: 31.340ms
+	CompileScripts: 1891.973ms
+	ImportOutOfDateAssets: 1075.746ms (1066.926ms without children)
+		ImportManagerImport: 7.181ms (1.062ms without children)
+		CollectScriptTypesHashes: 0.516ms
+		ReloadNativeAssets: 0.698ms
+		UnloadImportedAssets: 0.142ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.391ms
+		ImportSchedulerStart: 0.381ms
+	PostProcessAllAssets: 61.913ms
+		XRBuildSystem.XRAssetImported 0.649ms
+		MonoPostProcessAllAssets: 60.820ms
+			AssetCallbacks.OnPostprocessAllAssets 23.104ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 10.092ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 4.522ms
+			AssetChangedListener.OnPostprocessAllAssets 3.717ms
+			AssetPostprocessor.OnPostprocessAllAssets 2.618ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.156ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 1.134ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 1.022ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.820ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.583ms
+			MaterialPostprocessor.OnPostprocessAllAssets 0.537ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.421ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.382ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.354ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.296ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.237ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.224ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.217ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.205ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.170ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.168ms
+			PostProcessor.OnPostprocessAllAssets 0.160ms
+			AssetEvents.OnPostprocessAllAssets 0.134ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 0.128ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.112ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.100ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.092ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.081ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.076ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.069ms
+			SyncVS.PostprocessSyncProject 0.065ms
+	PostAssetChangesProfiler: 0.749ms
+	GatherAllCurrentPrimaryImportResultRevisions: 0.104ms
+	PersistCurrentRevisions: 0.144ms
+	GenerateScriptTypeHashes: 2.057ms
+	GenerateScriptTypeSerializationHashes: 3.706ms
+	Untracked: 489.841ms
+
+[Licensing::Client] Successfully resolved entitlement details
+Unhandled description string [
+Unhandled description string ]
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+Asset Pipeline Refresh (id=eddb8fc37790fe70fa9afa46a7f9311d): Total: 0.036 seconds - Initiated by RefreshV2(ForceSynchronousImport)
+[Licensing::Client] Successfully resolved entitlement details
+Asset Pipeline Refresh (id=4c1d9bdcf31c784a4962e4d263cd534c): Total: 0.027 seconds - Initiated by RefreshV2(ForceSynchronousImport)

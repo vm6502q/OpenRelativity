@@ -13,6 +13,13 @@
 // the curvature sampling resolution, between "one sample for the whole fluid"
 // and "one per grid point", and chunkSubdivisions sets per-vertex detail. All
 // chunks share one texture, rewritten when the frame changes.
+//
+// Velocity: if the bake has a velocity channel (MetrixFluid.bakeVelocity),
+// SampleVelocity gives the fluid velocity at a world point, and FlowTexture
+// holds the slice's in-plane velocity (RG float, world units per fluid
+// second, along the slice's texture u and v axes), bound to the chunk
+// materials as _MetrixFlow when their shader declares it. Multiply by
+// playbackSpeed for the apparent on-screen rate.
 
 using System;
 using System.Collections.Generic;
@@ -50,10 +57,15 @@ public class MetrixFluidPlayback : MonoBehaviour {
   public float densityGain = 1;
   [Tooltip("Display exponent applied to relative density")]
   public float densityExponent = 0.5f;
+  [Tooltip("With a velocity bake: maintain FlowTexture (in-plane slice velocity) and bind it as _MetrixFlow")]
+  public bool flowTexture = true;
 
   public float FluidTime { get; set; }
   public int FrameCount { get { return reader == null ? 0 : reader.Header.FrameCount; } }
   public int ShownFrame { get { return shownFrame; } }
+  public bool HasVelocity { get { return reader != null && reader.Header.HasVelocity; } }
+  /// In-plane slice velocity (R = texture u axis, G = v axis), world units per fluid second; null without velocity.
+  public Texture2D FlowTexture { get { return flowTex; } }
 
   MetrixBakeReader reader;
   MetrixGridMap map;
@@ -63,6 +75,10 @@ public class MetrixFluidPlayback : MonoBehaviour {
   long[] texelKey;
   int[] texelSite;
   readonly Dictionary<long, float[]> tiles = new Dictionary<long, float[]>();
+  readonly Dictionary<long, float[]> velTiles = new Dictionary<long, float[]>();
+  Texture2D flowTex;
+  float[] flowData;
+  int sliceU, sliceV;
   float refDensity = 1;
   int shownFrame = -1;
   int[] nt = { 1, 1, 1 }, tb = { 1, 1, 1 };
@@ -163,6 +179,14 @@ public class MetrixFluidPlayback : MonoBehaviour {
 
     int u, v, n;
     SliceAxes(out u, out v, out n);
+    sliceU = u;
+    sliceV = v;
+    if (flowTexture && reader.Header.HasVelocity) {
+      flowTex = new Texture2D(res, res, TextureFormat.RGFloat, false);
+      flowTex.wrapMode = TextureWrapMode.Clamp;
+      flowTex.filterMode = FilterMode.Bilinear;
+      flowData = new float[2 * res * res];
+    }
     Bounds b = map.LocalBounds();
     float u0 = b.min[u], v0 = b.min[v], su = Mathf.Max(b.size[u], 1e-6f), sv = Mathf.Max(b.size[v], 1e-6f);
     float nc = (map.Dims < 3 ? 0 : b.center[n]) + (map.Dims < 3 ? 0 : sliceOffset);
@@ -222,6 +246,9 @@ public class MetrixFluidPlayback : MonoBehaviour {
         var mr = go.AddComponent<MeshRenderer>();
         var mat = new Material(template);
         mat.mainTexture = tex;
+        if (flowTex != null && mat.HasProperty("_MetrixFlow")) {
+          mat.SetTexture("_MetrixFlow", flowTex);
+        }
         mr.sharedMaterial = mat;
         mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         go.AddComponent<RelativisticObject>();
@@ -270,7 +297,7 @@ public class MetrixFluidPlayback : MonoBehaviour {
 
   /// Rasterize one baked frame into the shared slice texture.
   public void ShowFrame(int f) {
-    reader.ReadFrame(f, tiles, Key);
+    reader.ReadFrame(f, tiles, reader.Header.HasVelocity ? velTiles : null, Key);
     float inv = 1 / refDensity;
     var empty = (Color32)colorMap.Evaluate(0);
     for (int i = 0; i < pixels.Length; ++i) {
@@ -278,14 +305,68 @@ public class MetrixFluidPlayback : MonoBehaviour {
       float[] d;
       if (k < 0 || !tiles.TryGetValue(k, out d)) {
         pixels[i] = empty;
+        if (flowData != null) {
+          flowData[2 * i] = flowData[2 * i + 1] = 0;
+        }
         continue;
       }
       float x = Mathf.Clamp01(d[texelSite[i]] * inv * densityGain);
       pixels[i] = colorMap.Evaluate(Mathf.Pow(x, densityExponent));
+      float[] vel;
+      if (flowData != null && velTiles.TryGetValue(k, out vel)) {
+        flowData[2 * i] = vel[3 * texelSite[i] + sliceU];
+        flowData[2 * i + 1] = vel[3 * texelSite[i] + sliceV];
+      }
     }
     tex.SetPixels32(pixels);
     tex.Apply(false);
+    if (flowTex != null) {
+      flowTex.SetPixelData(flowData, 0);
+      flowTex.Apply(false);
+    }
     shownFrame = f;
+  }
+
+  bool SiteAt(Vector3 worldPos, out long key, out int site) {
+    key = -1;
+    site = 0;
+    if (map == null) {
+      return false;
+    }
+    double[] q = map.PrimitiveOf(transform.InverseTransformPoint(worldPos));
+    int[] s = new int[3];
+    for (int a = 0; a < 3; ++a) {
+      s[a] = a < map.Dims ? (int)Math.Round(q[a]) : 0;
+      if (a < map.Dims && (s[a] < 0 || s[a] >= map.Shape[a])) {
+        return false;
+      }
+    }
+    key = Key(s[0] / tb[0], s[1] / tb[1], s[2] / tb[2]);
+    site = ((s[0] % tb[0]) * tb[1] + (s[1] % tb[1])) * tb[2] + (s[2] % tb[2]);
+    return true;
+  }
+
+  /// Density at the nearest lattice site of the shown frame, relative to the initial peak (0 outside the fluid).
+  public float SampleDensity(Vector3 worldPos) {
+    long k;
+    int site;
+    float[] d;
+    if (!SiteAt(worldPos, out k, out site) || !tiles.TryGetValue(k, out d)) {
+      return 0;
+    }
+    return d[site] / refDensity;
+  }
+
+  /// World-space fluid velocity (world units per fluid second) at the nearest lattice site of the
+  /// shown frame; zero outside the fluid or without a velocity bake.
+  public Vector3 SampleVelocity(Vector3 worldPos) {
+    long k;
+    int site;
+    float[] v;
+    if (!SiteAt(worldPos, out k, out site) || !velTiles.TryGetValue(k, out v)) {
+      return Vector3.zero;
+    }
+    return transform.TransformDirection(new Vector3(v[3 * site], v[3 * site + 1], v[3 * site + 2]));
   }
 
   void OnDestroy() {
@@ -296,6 +377,9 @@ public class MetrixFluidPlayback : MonoBehaviour {
     }
     if (tex != null) {
       Destroy(tex);
+    }
+    if (flowTex != null) {
+      Destroy(flowTex);
     }
   }
 }

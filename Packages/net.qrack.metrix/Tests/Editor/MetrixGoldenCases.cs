@@ -139,6 +139,8 @@ public static class MetrixGoldenCases {
 
     results.Add(TileHashChurn());
     results.Add(Calibration());
+    results.Add(CurrentIdentity(fieldsAB, 2));
+    results.Add(CurrentIdentity(fieldsAB, 3));
     return results;
   }
 
@@ -160,6 +162,88 @@ public static class MetrixGoldenCases {
     }
     return new CaseResult { Name = "calibration", MaxError = err, Tolerance = 2e-4, NormDrift = 0,
                             Note = "(m_eff vs numpy eigensolver; group-velocity inversion)" };
+  }
+
+  /// Exact readout check for TileCurrent (velocity bakes): every component hops
+  /// one site per step and the knobs only add phases, so the grid-summed
+  /// current after a step equals that step's center-of-mass displacement.
+  /// Runs with site-dependent fields plus pressure and viscosity.
+  static CaseResult CurrentIdentity(FieldFn fields, int dims) {
+    int L = 64, steps = 16;  // initial box [20, 44) plus the 16-step light cone stays off the torus seam
+    int[] shape = new int[dims];
+    for (int a = 0; a < dims; ++a) {
+      shape[a] = L;
+    }
+    var knobs = new FluidKnobs { Pressure = true, PressureG = 0.02f, PressureGamma = 2, Viscosity = true,
+                                 ViscKappa = 0.2f, ViscAlpha = 0.05f };
+    var sw = new SparseWalk(shape, 8, new FnFields(fields), knobs);
+    var geo = sw.Geo;
+    int D = sw.D;
+    var lo = new int[dims];
+    var size = new int[dims];
+    for (int a = 0; a < dims; ++a) {
+      lo[a] = L / 2 - 12;
+      size[a] = 24;
+    }
+    double peak = 0;
+    sw.SetAmplitudes(lo, size, (x, y, z, buf) => {
+      int[] p = { x - L / 2, y - L / 2, z - L / 2 };
+      double r2 = 0;
+      for (int a = 0; a < dims; ++a) {
+        r2 += p[a] * p[a];
+      }
+      double env = Math.Exp(-r2 / 18.0) / Math.Pow(L, dims / 4.0);
+      for (int d = 0; d < D; ++d) {
+        double ph = 0.4 * p[0] + 0.7 * d;  // drift along x plus direction structure
+        buf[2 * d] = (float)(env * Math.Cos(ph));
+        buf[2 * d + 1] = (float)(env * Math.Sin(ph));
+      }
+      peak = Math.Max(peak, env * env * D);
+    });
+    knobs.PressureScale = knobs.ViscScale = (float)(1 / peak);
+    var keys = new List<long>();
+    var slots = new List<int>();
+    var dens = new float[sw.Bd];
+    var cur = new float[sw.Bd * dims];
+    Func<bool, double[]> moments = (bool current) => {
+      var acc = new double[dims];
+      sw.Occupied(keys, slots);
+      for (int t = 0; t < keys.Count; ++t) {
+        int tx, ty, tz;
+        sw.TileCoords(keys[t], out tx, out ty, out tz);
+        sw.TileDensity(slots[t], dens);
+        sw.TileCurrent(slots[t], cur);
+        for (int l = 0; l < sw.Bd; ++l) {
+          int lz = dims > 2 ? l % 8 : 0, ly = dims > 1 ? (dims > 2 ? (l / 8) % 8 : l % 8) : 0;
+          int lx = l / (dims > 2 ? 64 : (dims > 1 ? 8 : 1));
+          double[] r = geo.ToReal(new double[] { tx * 8 + lx, ty * 8 + ly, tz * 8 + lz }.Take(dims));
+          for (int a = 0; a < dims; ++a) {
+            acc[a] += current ? cur[l * dims + a] : dens[l] * r[a];
+          }
+        }
+      }
+      return acc;
+    };
+    double err = 0, moved = 0, n0 = sw.Norm();
+    double[] prev = moments(false);
+    for (int s = 0; s < steps; ++s) {
+      sw.Step();
+      double[] x = moments(false), j = moments(true);
+      for (int a = 0; a < dims; ++a) {
+        err = Math.Max(err, Math.Abs((x[a] - prev[a]) - j[a]) / n0);
+        moved += Math.Abs(x[a] - prev[a]) / n0;
+      }
+      prev = x;
+    }
+    return new CaseResult { Name = "current" + dims + "d", MaxError = err, Tolerance = 2e-5, NormDrift = 0,
+                            Note = string.Format("(sum of j vs center-of-mass step; mean |step| {0:E1} sites)",
+                                                 moved / steps) };
+  }
+
+  static double[] Take(this double[] a, int n) {
+    var o = new double[n];
+    Array.Copy(a, o, n);
+    return o;
   }
 
   /// TileHash against a Dictionary under random insert/remove/lookup churn.

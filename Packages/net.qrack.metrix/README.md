@@ -36,6 +36,39 @@ The fluid is **baked in the Editor** and **played back in world time**. It
 does not interact with the player, colliders or other physics objects, by
 design.
 
+## Phase and velocity
+
+The fluid is a complex amplitude, and its phase is what carries the motion.
+
+- **Blob phase.** Each `Blob` has a `phase` (degrees). Only phase relative to
+  other blobs is observable: where blobs meet they interfere, and 0° vs 180°
+  swaps bright and dark fringes. In a 1D head-on collision at ±4 units/s the
+  midpoint density is 2.29× the initial peak at 0°, 1.16× at 90° and 0.025×
+  at 180°. The 180° node isn't exact, because the walk's mirror symmetry swaps
+  its direction components.
+- **Velocity bakes.** With `bakeVelocity`, every frame also stores the fluid
+  velocity per site. It comes from the walk's probability current
+  j = Σ_d e_d |ψ_d|² (the direction populations). Each component hops exactly
+  one site per step, so j summed over the grid is exactly the step's
+  center-of-mass displacement, and |j| ≤ ρ keeps speeds ≤ c_f.
+- **Filtering.** The instantaneous current trembles at the Compton frequency
+  (Zitterbewegung). A Gaussian blob's momentum spread puts a little amplitude
+  on the negative-energy branch, which makes the current flicker by ±20%
+  for a 1-unit blob at 3 units/s, though the density barely moves. The bake
+  therefore stores a time-filtered j̄/ρ̄ over `velocityFilterPeriods` Compton
+  periods (default 2), which brings that to about ±5%. The filter only
+  observes: the walk's amplitudes are bit-identical with it on or off.
+- **Playback.** `MetrixFluidPlayback.SampleVelocity(worldPos)` and
+  `SampleDensity(worldPos)` read the shown frame. `FlowTexture` (RG float,
+  in-plane slice velocity) is bound to the chunk materials as `_MetrixFlow`
+  when their shader declares it, for flow-mapped textures, foam or motion
+  blur. Velocities are per fluid second; multiply by `playbackSpeed` for the
+  on-screen rate.
+- **Cost.** Velocity adds `dims` × 2 bytes per site per frame (a 2D bake
+  roughly triples), and the filter adds 1 + `dims` floats per site to the
+  solver. It's off by default. Bake format version 2 holds it; version 1
+  bakes still load.
+
 ## Layout
 
 | Path | Contents |
@@ -107,7 +140,8 @@ density:
 - **Frames.** A bake stores one frame every `stepsPerFrame` steps, so frame
   interval = `stepsPerFrame` × dt of fluid time.
 - **Storage.** Frames are sparse: occupied tiles only, densities quantized to
-  16 bits per site per frame.
+  16 bits per site per frame (plus 16-bit velocity components with
+  `bakeVelocity`).
 
 ## Display (debug-grade by design)
 
@@ -139,6 +173,7 @@ needs the Test Framework package and `"testables": ["net.qrack.metrix"]` in
 | tunneling surgery | ~5e-7 |
 | `TileHash` vs `Dictionary` under churn | exact |
 | effective mass vs numpy eigensolver | ~4e-5 |
+| current readout: Σj vs center-of-mass step, 2D and 3D, all knobs | ~6e-6 sites |
 
 End-to-end bakes through `MetrixFluid`, run outside Unity during development:
 
@@ -148,6 +183,7 @@ End-to-end bakes through `MetrixFluid`, run outside Unity during development:
 | 2D fall | matches to 0.1–0.5% until the fluid reaches the grid floor |
 | 2D drift | within about 1.5% of the requested speed until the tails reach the walls |
 | 3D | agrees early; small grids hit walls quickly |
+| 2D velocity bake | filtered velocity tracks the center-of-mass rate within ~5% per frame |
 | Norm | 1.0000 throughout |
 
 Regenerate the goldens with

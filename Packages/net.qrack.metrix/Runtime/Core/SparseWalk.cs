@@ -15,6 +15,16 @@
 //              rbar = (1-alpha) rbar + alpha rho  (time-filtered density;
 //              1/alpha must span several Compton periods pi/m)
 //   reflect    full-reflection coin at masked sites (tunneling surgery)
+// Readouts: TileDensity (rho = sum_d |psi_d|^2) and TileCurrent
+// (j = sum_d e_d |psi_d|^2, e_d the unit hop direction). Every component hops
+// exactly one site per step, so j is exactly the flow per step: summed over
+// the grid it equals the step's center-of-mass displacement, and j / rho is
+// the local fluid velocity (in nearest-neighbor distances per step, |j| <= rho).
+// Instantaneous j trembles at the Compton frequency (Zitterbewegung: any
+// negative-branch content, e.g. from a Gaussian envelope's momentum spread),
+// though the density barely shows it. FlowFilter keeps exponentially
+// time-filtered (rho, j) per site, read by TileFlow; it only observes, so the
+// walk itself (amplitudes, tile set) is identical with it on or off.
 // Precision: float32 (complex as interleaved re, im).
 
 using System;
@@ -55,6 +65,8 @@ public sealed class FluidKnobs {
   public float PressureG, PressureGamma = 2, PressureScale = 1;
   public bool Viscosity;
   public float ViscKappa, ViscAlpha = 0.05f, ViscScale = 1;
+  public bool FlowFilter;
+  public float FlowAlpha = 0.05f;  // 1/alpha should span a few Compton periods (pi / mass angle steps)
 }
 
 /// Fills the D complex amplitudes (interleaved re, im) of site (x, y, z).
@@ -84,6 +96,7 @@ public sealed class SparseWalk {
   float[] pool;   // slots * Bd * D * 2
   float[] fpool;  // slots * Bd * 4  (m, k, V, lapse; reflect folded in); null if uniform
   float[] rbar;   // slots * Bd; null unless viscosity
+  float[] fbar;   // slots * Bd * (1 + Dims): filtered (rho, j); null unless FlowFilter
   int slots = 1;  // slot 0 is the all-zeros sentinel
   readonly Stack<int> free = new Stack<int>();
   long[] occ = new long[0];
@@ -132,6 +145,18 @@ public sealed class SparseWalk {
     nOff = offs.Length;
     center = offIndex[13];
 
+    unitDir = new float[D * Dims];
+    for (int d = 0; d < D; ++d) {
+      double[] e = Geo.ToReal(Geo.Dirs[d]);
+      double n = 0;
+      for (int a = 0; a < Dims; ++a) {
+        n += e[a] * e[a];
+      }
+      n = Math.Sqrt(n);
+      for (int a = 0; a < Dims; ++a) {
+        unitDir[d * Dims + a] = (float)(e[a] / n);
+      }
+    }
     Q = Geo.Q;
     LamR = Geo.LamR;
     LamK = Geo.LamK;
@@ -141,6 +166,9 @@ public sealed class SparseWalk {
     }
     if (Knobs.Viscosity) {
       rbar = new float[Bd];
+    }
+    if (Knobs.FlowFilter) {
+      fbar = new float[Bd * (1 + Dims)];
     }
     if (Fields.IsUniform) {
       float m, k, v, l;
@@ -176,7 +204,8 @@ public sealed class SparseWalk {
   public int SlotCapacity { get { return slots; } }
   public long PoolBytes {
     get {
-      return 4L * (pool.Length + (fpool == null ? 0 : fpool.Length) + (rbar == null ? 0 : rbar.Length));
+      return 4L * (pool.Length + (fpool == null ? 0 : fpool.Length) + (rbar == null ? 0 : rbar.Length) +
+                   (fbar == null ? 0 : fbar.Length));
     }
   }
   public long TableBytes { get { return table.Bytes; } }
@@ -196,6 +225,9 @@ public sealed class SparseWalk {
       if (rbar != null) {
         Array.Resize(ref rbar, cap * Bd);
       }
+      if (fbar != null) {
+        Array.Resize(ref fbar, cap * Bd * (1 + Dims));
+      }
     }
     return slots++;
   }
@@ -204,6 +236,9 @@ public sealed class SparseWalk {
     Array.Clear(pool, slot * Bd * D * 2, Bd * D * 2);
     if (rbar != null) {
       Array.Clear(rbar, slot * Bd, Bd);
+    }
+    if (fbar != null) {
+      Array.Clear(fbar, slot * Bd * (1 + Dims), Bd * (1 + Dims));
     }
     free.Push(slot);
   }
@@ -281,6 +316,17 @@ public sealed class SparseWalk {
           if (rbar != null) {
             rbar[slot * Bd + l] = p;
           }
+          if (fbar != null) {  // start the filter at the initial (rho, j)
+            int fb = (slot * Bd + l) * (1 + Dims);
+            fbar[fb] = p;
+            for (int a = 0; a < Dims; ++a) {
+              float ja = 0;
+              for (int d = 0; d < D; ++d) {
+                ja += (buf[2 * d] * buf[2 * d] + buf[2 * d + 1] * buf[2 * d + 1]) * unitDir[d * Dims + a];
+              }
+              fbar[fb + 1 + a] = ja;
+            }
+          }
         }
       }
     }
@@ -333,10 +379,13 @@ public sealed class SparseWalk {
     float[] outBuf = new float[n * tileFloats];
     float[] tmax = new float[n];
     float[] rbNew = Knobs.Viscosity ? new float[n * Bd] : null;
+    int Fs = Bd * (1 + Dims);
+    float[] fbNew = Knobs.FlowFilter ? new float[n * Fs] : null;
     Parallel.For(0, n, () => new Scratch {
         patch = new float[Pd * D * 2], fpatch = fpool != null ? new float[Pd * 4] : null,
         tmpRe = new float[D], tmpIm = new float[D] },
-      (i, state, s) => { ComputeTile(i, nsl, outBuf, tmax, rbNew, s); return s; }, s => { });
+      (i, state, s) => { ComputeTile(i, nsl, outBuf, tmax, rbNew, s); FilterFlow(i, nsl, outBuf, fbNew); return s; },
+      s => { });
 
     // 4. Commit (serial): free emptied tiles, allocate new ones, write back.
     var kept = new List<long>(n);
@@ -378,9 +427,38 @@ public sealed class SparseWalk {
       if (rbNew != null) {
         Array.Copy(rbNew, i * Bd, rbar, cur * Bd, Bd);
       }
+      if (fbNew != null) {
+        Array.Copy(fbNew, i * Fs, fbar, cur * Fs, Fs);
+      }
       kept.Add(act[i]);
     }
     occ = kept.ToArray();
+  }
+
+  /// Observer only: update the filtered (rho, j) of active tile i from its new amplitudes.
+  void FilterFlow(int i, int[] nsl, float[] outBuf, float[] fbNew) {
+    if (fbNew == null) {
+      return;
+    }
+    int Fs = 1 + Dims, Dc = D * 2;
+    int cur = nsl[i * nOff + center];
+    float al = Knobs.FlowAlpha;
+    for (int l = 0; l < Bd; ++l) {
+      int o = (i * Bd + l) * Dc, fo = (i * Bd + l) * Fs, fi = (cur * Bd + l) * Fs;
+      float rho = 0;
+      for (int d = 0; d < D; ++d) {
+        rho += outBuf[o + 2 * d] * outBuf[o + 2 * d] + outBuf[o + 2 * d + 1] * outBuf[o + 2 * d + 1];
+      }
+      fbNew[fo] = (1 - al) * (cur == 0 ? 0 : fbar[fi]) + al * rho;
+      for (int a = 0; a < Dims; ++a) {
+        float ja = 0;
+        for (int d = 0; d < D; ++d) {
+          ja += (outBuf[o + 2 * d] * outBuf[o + 2 * d] + outBuf[o + 2 * d + 1] * outBuf[o + 2 * d + 1]) *
+                unitDir[d * Dims + a];
+        }
+        fbNew[fo + 1 + a] = (1 - al) * (cur == 0 ? 0 : fbar[fi + 1 + a]) + al * ja;
+      }
+    }
   }
 
   void ComputeTile(int i, int[] nsl, float[] outBuf, float[] tmax, float[] rbNew, Scratch s) {
@@ -537,6 +615,48 @@ public sealed class SparseWalk {
         r += pool[b + q] * pool[b + q];
       }
       dst[l] = r;
+    }
+  }
+
+  readonly float[] unitDir;  // D x Dims: real-space unit hop directions
+
+  /// Per-site probability current of one tile slot into dst[Bd * Dims]
+  /// (site-major; real-space lattice axes; nearest-neighbor distances per step).
+  public void TileCurrent(int slot, float[] dst) {
+    int Dc = D * 2;
+    Array.Clear(dst, 0, Bd * Dims);
+    for (int l = 0; l < Bd; ++l) {
+      int b = (slot * Bd + l) * Dc;
+      for (int d = 0; d < D; ++d) {
+        float re = pool[b + 2 * d], im = pool[b + 2 * d + 1];
+        float p = re * re + im * im;
+        if (p == 0) {
+          continue;
+        }
+        for (int a = 0; a < Dims; ++a) {
+          dst[l * Dims + a] += p * unitDir[d * Dims + a];
+        }
+      }
+    }
+  }
+
+  /// Time-filtered velocity j_bar / rho_bar of one tile slot into dst[Bd * Dims] (needs
+  /// FluidKnobs.FlowFilter; real-space lattice axes; nearest-neighbor distances per step).
+  /// Sites with rho_bar <= rhoMin read 0. Also writes rho_bar to rhoBar[Bd] if non-null.
+  public void TileFlow(int slot, float[] dst, float rhoMin, float[] rhoBar = null) {
+    if (fbar == null) {
+      throw new InvalidOperationException("TileFlow needs FluidKnobs.FlowFilter");
+    }
+    int Fs = 1 + Dims;
+    for (int l = 0; l < Bd; ++l) {
+      int fb = (slot * Bd + l) * Fs;
+      float r = fbar[fb];
+      if (rhoBar != null) {
+        rhoBar[l] = r;
+      }
+      for (int a = 0; a < Dims; ++a) {
+        dst[l * Dims + a] = r > rhoMin ? fbar[fb + 1 + a] / r : 0;
+      }
     }
   }
 
